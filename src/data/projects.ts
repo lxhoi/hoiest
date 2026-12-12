@@ -16,6 +16,58 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "TENSINA",
+    folder: "/projects/tensina",
+    description:
+      "TENSINA là thương hiệu trang thiết bị và lưỡi câu cá kỹ thuật, được xây dựng từ niềm đam mê câu cá và tinh thần chinh phục những thử thách ngoài đại dương. Lấy cảm hứng từ \"sức căng\" — yếu tố kết nối người câu và mục tiêu — hệ thống nhận diện kết hợp sắc xanh cobalt sâu thẳm cùng xanh neon nổi bật, triển khai đồng bộ từ bao bì lưỡi câu T-STRIKER OFFSET, ấn phẩm văn phòng, trang phục kỹ thuật đến bảng hiệu cửa hàng flagship.",
+    description_en:
+      "TENSINA is a technical fishing gear and hook brand built from a passion for angling and the spirit of conquering open-ocean challenges. Inspired by tension—the quiet force connecting angler and target—the identity system pairs deep cobalt blue with high-visibility neon lime across T-STRIKER OFFSET hook packaging, stationery, technical apparel, outdoor gear, and flagship retail signage.",
+    tags: ["Nhận diện thương hiệu", "Bao bì"],
+    tags_en: ["Branding", "Packaging"],
+    about_quote: "Bền bỉ dưới mọi sức căng",
+    about_content: `<p><strong>Khai thác Brief</strong></p>
+<p>TENSINA ra đời từ niềm đam mê câu cá và khát vọng đồng hành cùng những người chinh phục đại dương qua các trang thiết bị đáng tin cậy. Bài toán đặt ra cho dự án là xây dựng một hệ thống nhận diện thương hiệu đủ sắc bén và linh hoạt để vận hành trên nhiều điểm chạm kỹ thuật—từ vỉ bao bì lưỡi câu bán lẻ (T-STRIKER OFFSET), túi mua sắm, hệ thống ấn phẩm văn phòng, đến trang phục chuyên dụng ngoài khơi (áo dài tay chống nắng, áo khoác hoodie, áo gile câu cá), dù che ngoài trời và mặt tiền cửa hàng flagship—trong khi luôn truyền tải rõ sự cân bằng giữa hiệu năng, độ bền và tính ứng dụng.</p>
+<p><strong>Insight</strong></p>
+<p>Phần lớn các thương hiệu đồ câu truyền thống thường tập trung vào thông số cơ khí khô khan hoặc hình ảnh thiên về sự cổ điển, thiếu một ngôn ngữ thị giác đương đại mang tinh thần thể thao kỹ thuật. Nhưng với những người câu cá nghiêm túc ngoài biển khơi, mỗi chuyến đi không chỉ đòi hỏi kỹ năng và sự kiên nhẫn, mà còn là khoảnh khắc đối diện với áp lực thật sự—nơi toàn bộ kết nối giữa người câu và mục tiêu đặt lên độ căng của dây và độ bền của từng chi tiết trang bị. Cơ hội cho TENSINA nằm ở việc tôn vinh chính \"sức căng\" thầm lặng ấy thành bản sắc cốt lõi của thương hiệu.</p>
+<p><strong>Big Idea</strong></p>
+<p>Từ insight đó, ý tưởng lớn được định hình xoay quanh tuyên ngôn <em>\"Built under tension.\"</em> Sức căng không phải là giới hạn, mà là trạng thái chứng minh giá trị thực thụ của thiết bị và bản lĩnh người câu. TENSINA biến sức căng thành ngôn ngữ chuyển động thị giác xuyên suốt, kết nối hiệu năng kỹ thuật với tinh thần chinh phục tự tin trên mặt nước.</p>
+<p><strong>Concept & Hình ảnh hiện lên</strong></p>
+<p>Trung tâm của hệ thống nhận diện là biểu tượng kết hợp giữa vây cá mập và mũi lưỡi câu sắc bén, uốn lượn thành một khối chuyển động khép kín—vừa gợi trực tiếp ngành hàng câu cá biển, vừa thể hiện lực kéo và sự linh hoạt dưới áp lực. Wordmark \"TENSINA\" sử dụng cấu trúc chữ sans-serif mở rộng, chắc chắn và hiện đại, đi cùng khẩu hiệu \"Built under tension.\" tạo nên một dấu ấn kỹ thuật dứt khoát.</p>
+<p>Bảng màu thương hiệu đối lập mạnh mẽ giữa xanh cobalt đại dương sâu lắng và xanh neon chanh rực rỡ. Sự kết hợp này vừa mang lại chiều sâu bền bỉ, vừa đảm bảo khả năng nhận diện nổi bật trong điều kiện ngoài trời và trên quầy kệ bán lẻ. Từ biểu tượng gốc, hai hệ họa tiết chủ đạo được phát triển: các đường nét cong uyển chuyển từ hình thái vây cá–lưỡi câu và dải họa tiết sóng căng ngang mô phỏng nhịp kéo của dây câu. Các dải thông tin kỹ thuật được highlight bằng thanh màu neon gọn gàng trên tiêu đề thư, phong bì, danh thiếp, túi giấy, bao bì lưỡi câu T-STRIKER OFFSET 1/0 và mặt tiền cửa hàng, mang lại cảm giác chính xác, thực dụng và đồng bộ trên toàn bộ trang phục kỹ thuật.</p>
+<p><strong>Vai trò thương hiệu</strong></p>
+<p>Với hệ thống nhận diện này, TENSINA không chỉ dừng lại ở vai trò một nhà cung cấp lưỡi câu và phụ kiện, mà trở thành người bạn đồng hành kỹ thuật đáng tin cậy trong mọi hành trình ngoài khơi. Thương hiệu tiếp thêm sự tự tin cho người câu cá bằng hình ảnh hiện đại, kỷ luật và sẵn sàng bứt phá—đúng như tinh thần bền bỉ dưới mọi sức căng.</p>`,
+    about_quote_en: "Built under tension",
+    about_content_en: `<p><strong>The Brief</strong></p>
+<p>TENSINA was born from a passion for fishing and the ambition to equip ocean anglers with gear they can rely on in demanding conditions. The brief called for a sharp, adaptable brand identity capable of spanning technical retail packaging (T-STRIKER OFFSET hooks), shopping bags, and stationery, as well as performance offshore apparel (long-sleeve jerseys, hooded jackets, technical fishing vests), outdoor umbrellas, and flagship store signage—consistently communicating a balance of performance, durability, and practical utility.</p>
+<p><strong>Insight</strong></p>
+<p>Most traditional fishing tackle brands lean either toward dry mechanical specs or dated outdoor aesthetics, missing a contemporary, sport-engineered visual voice. Yet for dedicated anglers out on open water, every trip demands more than skill and patience—it is a test of pressure where the entire connection between angler and catch rests on line tension and hardware reliability. The opportunity for TENSINA was to elevate that quiet, decisive tension into the brand's defining signature.</p>
+<p><strong>Big Idea</strong></p>
+<p>From this insight, the big idea crystallized around the statement <em>\"Built under tension.\"</em> Rather than something to fear, tension is the exact state where quality equipment and angler composure prove their worth. TENSINA translates that force into a visual system of controlled motion, bridging technical precision with offshore confidence.</p>
+<p><strong>Concept & Visual Identity</strong></p>
+<p>At the core of the identity is a custom emblem fusing a shark fin and a sharp fishing hook into a dynamic interlocking loop—immediately signaling marine angling while capturing torque and resilience under load. The \"TENSINA\" wordmark uses an extended, precision-cut geometric sans-serif construction, paired cleanly with \"Built under tension.\" for an unmistakable technical stance.</p>
+<p>The color system contrasts deep ocean cobalt blue with high-visibility electric neon lime, balancing marine depth with instant clarity both on the water and on retail shelves. Extending from the mark, two graphic languages anchor the system: flowing fin-and-hook contour line art and tapering horizontal tension-wave bands reminiscent of taut lines cutting through water. Modular neon-highlighted metadata strips organize contact and spec details across letterheads, envelopes, business cards, retail bags, T-STRIKER OFFSET 1/0 blister packs, technical apparel, and flagship signage.</p>
+<p><strong>Brand Role</strong></p>
+<p>Through this identity system, TENSINA moves beyond being a tackle supplier to stand as a dependable technical companion on every voyage. The brand empowers anglers with a disciplined, modern, and performance-driven presence—equipping them with confidence built under tension.</p>`,
+    thumbnail: "01.webp",
+    images: [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp",
+      "10.webp",
+      "11.webp",
+      "12.webp",
+      "13.webp",
+      "14.webp",
+    ],
+    category: 'branding',
+  },
+  {
     title: "SERORI",
     folder: "/projects/serori",
     description:

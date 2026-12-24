@@ -34,6 +34,7 @@ body {
   --panel: #FDFCF9;
   --line: #E2DCCF;
   --muted: #6F6A60;
+  --accent: #C1A673;
   --font-serif: var(--font-fraunces), Georgia, serif;
   --max: 1400px;
 }
@@ -1378,7 +1379,86 @@ h1, h2, h3, h4, p, figure {
   }
 }
 
+/* ================================
+   Round cursor, see components/Cursor.tsx
+   ================================ */
+[data-cursor],
+[data-cursor] *:not(input, textarea, select, option) {
+  cursor: none;
+}
+
+/* The label's difference blend only works while no parent makes its own layer,
+   so .cursor must not get a position, opacity, transform or filter. */
+.cursor {
+  display: contents;
+}
+
+.cursor > * {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  translate: var(--x) var(--y);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cursor[data-on] .cursor__dot {
+  opacity: 1;
+}
+
+.cursor__dot::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--black);
+  transform: scale(0.35);
+  transition: 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-property: transform, background, box-shadow, width, height, margin, border-radius;
+}
+
+.cursor[data-text] .cursor__dot::before {
+  width: 2px;
+  height: 26px;
+  margin: -13px -1px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--black);
+  transform: none;
+}
+
+.cursor[data-over] .cursor__dot::before {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 0 1px var(--white), 0 0 0 2px var(--black);
+  transform: none;
+}
+
+.cursor .cursor__label {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  mix-blend-mode: difference;
+  transform: translate(24px, -50%);
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cursor[data-on][data-project] .cursor__label {
+  opacity: 1;
+  transform: translate(32px, -50%);
+}
+
+.cursor[data-flip] .cursor__label,
+.cursor[data-on][data-project][data-flip] .cursor__label {
+  transform: translate(calc(-100% - 32px), -50%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cursor *,
+  .cursor *::before,
   .shell,
   .shell *,
   .shell *::before,

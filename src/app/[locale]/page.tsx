@@ -4,7 +4,7 @@ import { projects } from '@/data/projects';
 export default function HomePage() {
   return (
     <section className="projects-container container" id="projects">
-      <ProjectTabs projects={projects} limit={6} showViewMore />
+      <ProjectTabs projects={projects} />
     </section>
   );
 }

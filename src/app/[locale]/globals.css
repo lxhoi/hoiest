@@ -378,25 +378,6 @@ h1, h2, h3, h4, p, figure {
   margin-bottom: 72px;
 }
 
-.projects-more {
-  display: flex;
-  justify-content: center;
-}
-
-.projects-more a {
-  padding: 11px 24px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 14px;
-  font-weight: 500;
-  transition: background-color 0.4s;
-}
-
-.projects-more a:hover {
-  background: var(--bg-active);
-}
-
 .project-card {
   display: block;
 }
@@ -417,6 +398,16 @@ h1, h2, h3, h4, p, figure {
   border: 1px solid rgba(17, 17, 17, 0.1);
   border-radius: inherit;
   pointer-events: none;
+}
+
+.project-card__cover:not([data-eager]) img {
+  animation: cover-in 0.6s ease-out;
+}
+
+@keyframes cover-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .project-card__cover img {
@@ -1465,6 +1456,7 @@ h1, h2, h3, h4, p, figure {
   .shell *,
   .shell *::before,
   .project-card * {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }

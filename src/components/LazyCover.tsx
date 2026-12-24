@@ -1,0 +1,45 @@
+'use client';
+
+import {useEffect, useRef, useState} from 'react';
+import Image from 'next/image';
+
+interface Props {
+  src: string;
+  /** Load straight away, for covers visible when the page opens. */
+  eager?: boolean;
+}
+
+/**
+ * Requests its image only when the cover is about to scroll into view. Browsers' own
+ * lazy loading starts thousands of pixels early, and some covers are GIFs of 8-26 MB.
+ */
+export default function LazyCover({src, eager = false}: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(eager);
+
+  useEffect(() => {
+    if (near || !box.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setNear(true),
+      {rootMargin: '400px 0px'}
+    );
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, [near]);
+
+  return (
+    <div ref={box} className="project-card__cover" data-eager={eager || undefined}>
+      {near && (
+        <Image
+          src={src}
+          alt=""
+          fill
+          unoptimized
+          loading="eager"
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      )}
+    </div>
+  );
+}

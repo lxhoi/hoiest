@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import {ArrowRight} from 'lucide-react';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/routing';
 import {Project} from '@/data/projects';
 
@@ -10,9 +10,7 @@ interface Props {
 }
 
 export default function ProjectCard({project, index}: Props) {
-  const locale = useLocale();
   const t = useTranslations('work');
-  const headline = (locale === 'en' ? project.about_quote_en : project.about_quote) || project.title;
 
   return (
     <Link href={`/project/${index}`} className="project-card">
@@ -26,8 +24,8 @@ export default function ProjectCard({project, index}: Props) {
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
-      <p className="project-card__name">{project.title}</p>
-      <h3 className="project-card__title">{headline}</h3>
+      <p className="project-card__tags">{project.tags_en.join(', ')}</p>
+      <h3 className="project-card__title">{project.title}</h3>
       <span className="project-card__cta">
         {t('view_project')}
         <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />

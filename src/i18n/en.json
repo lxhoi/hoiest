@@ -13,6 +13,7 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu",
     "copy_email": "Copy email",
+    "copy_phone": "Copy phone number",
     "copied": "Copied!",
     "switch_language": "Switch to Vietnamese"
   },
@@ -86,10 +87,5 @@
     "btn": {
       "submit": "Submit"
     }
-  },
-  "footer": {
-    "cta": "WORK WITH ME",
-    "social": "SOCIAL MEDIA",
-    "copyright": "© COPYRIGHT HOIEST<br>ALL RIGHTS RESERVED"
   }
 }

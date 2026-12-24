@@ -189,16 +189,6 @@ h1, h2, h3, h4, p, figure {
   line-height: 1;
 }
 
-.meta-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #666;
-  margin-bottom: 8px;
-  display: block;
-}
-
 /* Hero Slider */
 .hero-slider-section {
   position: relative;
@@ -501,103 +491,6 @@ h1, h2, h3, h4, p, figure {
   }
 }
 
-/* Footer Re-layout */
-.site-footer {
-  background: var(--black);
-  color: var(--white);
-  padding: clamp(60px, 8vw, 120px) 0 40px 0;
-}
-
-.footer-container {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(60px, 10vw, 120px);
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 40px;
-}
-
-.footer-cta h2 {
-  font-size: clamp(24px, 4vw, 40px);
-  font-weight: 500;
-}
-
-.footer-email {
-  width: 100%;
-  max-width: 400px;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
-  padding-bottom: 10px;
-}
-
-.footer-email a {
-  display: flex;
-  justify-content: space-between;
-  font-size: clamp(16px, 2vw, 20px);
-  font-weight: 400;
-  color: rgba(255,255,255,0.7);
-}
-
-.footer-middle {
-  display: flex;
-  justify-content: flex-start;
-}
-
-.footer-socials {
-  width: 100%;
-}
-
-.footer-socials .meta-label {
-  color: rgba(255,255,255,0.4);
-  margin-bottom: 20px;
-}
-
-.footer-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px 30px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.footer-links a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--white);
-  transition: opacity 0.2s;
-}
-
-.footer-links a:hover {
-  opacity: 0.7;
-}
-
-.footer-icon {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-}
-
-.footer-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.footer-logotype {
-  flex-grow: 1;
-}
-
-.footer-logotype img {
-  width: 100%;
-  display: block;
-}
-
 /* Responsive Grid / Masonry for Project Detail Page */
 .detail-header {
   display: flex;
@@ -738,16 +631,6 @@ h1, h2, h3, h4, p, figure {
 }
 
 @media (max-width: 768px) {
-  .footer-bottom {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 30px;
-  }
-  .footer-copyright {
-    flex-direction: column;
-    gap: 10px;
-    text-align: left;
-  }
   .gallery-item {
     grid-column: span 12 !important;
   }
@@ -1268,12 +1151,6 @@ h1, h2, h3, h4, p, figure {
   transform: scale(1.1) rotate(-4deg);
 }
 
-.sidebar__brand {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
 .sidebar__brand:hover {
   background: transparent;
 }
@@ -1422,8 +1299,6 @@ h1, h2, h3, h4, p, figure {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
   }
 
   .sidebar {

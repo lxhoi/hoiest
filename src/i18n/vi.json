@@ -13,6 +13,7 @@
     "open_menu": "Mở menu",
     "close_menu": "Đóng menu",
     "copy_email": "Sao chép email",
+    "copy_phone": "Sao chép số điện thoại",
     "copied": "Đã sao chép!",
     "switch_language": "Chuyển sang tiếng Anh"
   },
@@ -86,10 +87,5 @@
     "btn": {
       "submit": "Gửi"
     }
-  },
-  "footer": {
-    "cta": "LÀM VIỆC VỚI TÔI",
-    "social": "MẠNG XÃ HỘI",
-    "copyright": "© COPYRIGHT HOIEST<br>ALL RIGHTS RESERVED"
   }
 }

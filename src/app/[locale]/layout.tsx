@@ -8,7 +8,6 @@ import './globals.css';
 import AppShell from '@/components/AppShell';
 import {SIDEBAR_COOKIE} from '@/lib/sidebar';
 import {projects} from '@/data/projects';
-import Footer from '@/components/Footer';
 import SmoothScroll from '@/components/SmoothScroll';
 
 const inter = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' });
@@ -49,7 +48,6 @@ export default async function LocaleLayout({
               <main className="flex-1" id="top">
                 {children}
               </main>
-              <Footer />
             </AppShell>
           </SmoothScroll>
         </NextIntlClientProvider>

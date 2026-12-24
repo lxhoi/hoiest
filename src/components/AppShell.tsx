@@ -74,7 +74,7 @@ export default function AppShell({children, defaultCollapsed, projectCount}: Pro
         </button>
         <Link href="/" className="topbar__brand">
           <Image src="/logo/logomark.svg" alt="" width={24} height={20} />
-          HOIEST
+          <Image src="/logo/logotype-dark.svg" alt="HOIEST" width={88} height={13} />
         </Link>
         <Link href="/contact" className="topbar__button" aria-label={tNav('contact')}>
           <Mail size={22} strokeWidth={1.6} />

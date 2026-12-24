@@ -42,3 +42,10 @@ export const YoutubeIcon = () => (
     <path d="m10 9 5 3-5 3z" />
   </Outline>
 );
+
+export const ZaloIcon = () => (
+  <Outline>
+    <path d="M8 2.5h8A5.5 5.5 0 0 1 21.5 8v8a5.5 5.5 0 0 1-5.5 5.5H3.8c1-.9 1.3-1.9 1-3A5.5 5.5 0 0 1 2.5 14V8A5.5 5.5 0 0 1 8 2.5z" />
+    <path d="M8.8 8.2h6.4l-6.4 7.6h6.4" />
+  </Outline>
+);

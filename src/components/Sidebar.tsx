@@ -5,9 +5,13 @@ import Image from 'next/image';
 import {Archive, Check, ChevronsLeft, Copy, House, Languages, LayoutGrid, PanelLeft, Send, UserRound} from 'lucide-react';
 import {useLocale, useTranslations} from 'next-intl';
 import {Link, usePathname, useRouter} from '@/i18n/routing';
-import {FacebookIcon, InstagramIcon, TiktokIcon, YoutubeIcon} from './SocialIcons';
+import {FacebookIcon, InstagramIcon, TiktokIcon, YoutubeIcon, ZaloIcon} from './SocialIcons';
 
-const EMAIL = 'lxhoi.2k@gmail.com';
+const CONTACTS = [
+  {key: 'phone', label: '0812 914 786', value: '0812914786', fallback: 'tel:+84812914786', tooltip: 'copy_phone'},
+  {key: 'email', label: 'lxhoi.2k@gmail.com', value: 'lxhoi.2k@gmail.com', fallback: 'mailto:lxhoi.2k@gmail.com', tooltip: 'copy_email'},
+] as const;
+type Contact = (typeof CONTACTS)[number];
 
 const NAV_ITEMS = [
   {key: 'home', href: '/', Icon: House},
@@ -22,6 +26,7 @@ const SOCIALS = [
   {label: 'Facebook', href: 'https://www.facebook.com/hoiest.design/', Icon: FacebookIcon},
   {label: 'Tiktok', href: 'https://www.tiktok.com/@hoiest.design', Icon: TiktokIcon},
   {label: 'Youtube', href: 'https://www.youtube.com/@hoiest', Icon: YoutubeIcon},
+  {label: 'Zalo', href: 'https://zalo.me/0812914786', Icon: ZaloIcon},
 ];
 
 const clockFormat = new Intl.DateTimeFormat('en-US', {
@@ -55,7 +60,7 @@ export default function Sidebar({collapsed, projectCount, onToggleCollapsed, onC
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<Contact['key'] | null>(null);
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
@@ -69,16 +74,16 @@ export default function Sidebar({collapsed, projectCount, onToggleCollapsed, onC
     return pathname.startsWith(href);
   };
 
-  const copyEmail = async () => {
+  const copyContact = async ({key, value, fallback}: Contact) => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(value);
     } catch {
-      window.location.href = `mailto:${EMAIL}`;
+      window.location.assign(fallback);
       return;
     }
-    setCopied(true);
+    setCopied(key);
     clearTimeout(copiedTimer.current);
-    copiedTimer.current = setTimeout(() => setCopied(false), 1800);
+    copiedTimer.current = setTimeout(() => setCopied(null), 1800);
   };
 
   const switchLanguage = () => {
@@ -95,7 +100,7 @@ export default function Sidebar({collapsed, projectCount, onToggleCollapsed, onC
             <span className="sidebar__icon">
               <Image src="/logo/logomark.svg" alt="" width={24} height={20} priority />
             </span>
-            HOIEST
+            <Image src="/logo/logotype-dark.svg" alt="HOIEST" width={88} height={13} priority />
           </Link>
           <button
             type="button"
@@ -154,16 +159,19 @@ export default function Sidebar({collapsed, projectCount, onToggleCollapsed, onC
               <span className="sidebar__icon"><Languages /></span>
               {locale === 'vi' ? 'English' : 'Tiếng Việt'}
             </button>
-            <button
-              type="button"
-              className="sidebar__item"
-              title={tooltip(t('copy_email'))}
-              onClick={copyEmail}
-            >
-              <span className="sidebar__icon">{copied ? <Check /> : <Copy />}</span>
-              {EMAIL}
-            </button>
-            <div className="sidebar__status" data-copied={copied}>
+            {CONTACTS.map((contact) => (
+              <button
+                key={contact.key}
+                type="button"
+                className="sidebar__item"
+                title={tooltip(t(contact.tooltip))}
+                onClick={() => copyContact(contact)}
+              >
+                <span className="sidebar__icon">{copied === contact.key ? <Check /> : <Copy />}</span>
+                {contact.label}
+              </button>
+            ))}
+            <div className="sidebar__status" data-copied={copied !== null}>
               <div>
                 <Clock />
                 <span className="sidebar__copied" role="status">{copied && t('copied')}</span>

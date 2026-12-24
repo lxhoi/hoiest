@@ -1,9 +1,21 @@
 {
   "nav": {
+    "home": "Home",
     "work": "Work",
     "archives": "Archives",
     "about": "About",
     "contact": "Contact"
+  },
+  "sidebar": {
+    "nav_label": "Main navigation",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "copy_email": "Copy email",
+    "copy_phone": "Copy phone number",
+    "copied": "Copied!",
+    "switch_language": "Switch to Vietnamese"
   },
   "hero": {
     "contact": "Contact",
@@ -49,9 +61,12 @@
     }
   },
   "work": {
-    "title": "ALL WORK",
+    "title": "All work",
+    "view_project": "View project",
+    "filter_label": "Filter projects",
     "project_other": "Other Projects",
     "tabs": {
+      "all": "All",
       "branding": "Brand Identity",
       "ui_ux": "Packaging",
       "packaging": "Packaging"
@@ -72,10 +87,5 @@
     "btn": {
       "submit": "Submit"
     }
-  },
-  "footer": {
-    "cta": "WORK WITH ME",
-    "social": "SOCIAL MEDIA",
-    "copyright": "© COPYRIGHT HOIEST<br>ALL RIGHTS RESERVED"
   }
 }

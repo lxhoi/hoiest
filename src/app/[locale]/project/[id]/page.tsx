@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
 import ProjectGallery from '@/components/ProjectGallery';
 import ProjectCard from '@/components/ProjectCard';
-import LetteringProjectCard from '@/components/LetteringProjectCard';
 import ProjectHeader from '@/components/ProjectHeader';
 
 interface Props {
@@ -54,15 +53,11 @@ export default async function ProjectDetailPage({ params }: Props) {
         <ProjectGallery project={project} />
       </ProjectHeader>
 
-      <section className="projects-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
-        <h2 className="section-title" style={{ fontSize: '24px' }}>{t('project_other')}</h2>
-        <div className={project.category === 'ui_ux' ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0" : "projects-grid"}>
+      <section className="other-projects">
+        <h2 className="page-heading">{t('project_other')}</h2>
+        <div className="other-projects__grid">
           {otherProjects.map((p) => (
-            project.category === 'ui_ux' ? (
-              <LetteringProjectCard key={p.idx} project={p} index={p.idx} />
-            ) : (
-              <ProjectCard key={p.idx} project={p} index={p.idx} />
-            )
+            <ProjectCard key={p.idx} project={p} index={p.idx} />
           ))}
         </div>
       </section>

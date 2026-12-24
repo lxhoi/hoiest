@@ -2,13 +2,17 @@ import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
-import {Inter} from 'next/font/google';
+import {cookies} from 'next/headers';
+import {Fraunces, Inter} from 'next/font/google';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import AppShell from '@/components/AppShell';
+import {SIDEBAR_COOKIE} from '@/lib/sidebar';
+import {projects} from '@/data/projects';
+import Cursor from '@/components/Cursor';
 import SmoothScroll from '@/components/SmoothScroll';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const inter = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' });
+const fraunces = Fraunces({ subsets: ['latin', 'vietnamese'], variable: '--font-fraunces' });
 
 export const metadata = {
   title: 'Lê Xuân Hội | HOIEST',
@@ -33,18 +37,21 @@ export default async function LocaleLayout({
   // Providing all messages to the client
   // side is the easiest way to get started
   const messages = await getMessages();
+  const cookieStore = await cookies();
+  const sidebarCollapsed = cookieStore.get(SIDEBAR_COOKIE)?.value === '1';
  
   return (
-    <html lang={locale} className={inter.variable}>
-      <body className="font-sans antialiased text-[var(--black)] bg-[var(--bg)] min-h-screen flex flex-col">
+    <html lang={locale} className={`${inter.variable} ${fraunces.variable}`}>
+      <body className="font-sans antialiased text-[var(--black)] bg-[var(--bg)] min-h-screen">
         <NextIntlClientProvider messages={messages}>
           <SmoothScroll>
-            <Header />
-            <main className="flex-1" id="top">
-              {children}
-            </main>
-            <Footer />
+            <AppShell defaultCollapsed={sidebarCollapsed} projectCount={projects.length}>
+              <main className="flex-1" id="top">
+                {children}
+              </main>
+            </AppShell>
           </SmoothScroll>
+          <Cursor />
         </NextIntlClientProvider>
       </body>
     </html>

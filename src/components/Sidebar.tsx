@@ -132,10 +132,18 @@ export default function Sidebar({collapsed, projectCount, onToggleCollapsed, onC
         </div>
 
         <div className="sidebar__bottom">
-          <div className="sidebar__socials">
+          <div className="sidebar__group sidebar__group--tight">
             {SOCIALS.map(({label, href, Icon}) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-                <Icon />
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sidebar__item"
+                title={tooltip(label)}
+              >
+                <span className="sidebar__icon"><Icon /></span>
+                {label}
               </a>
             ))}
           </div>

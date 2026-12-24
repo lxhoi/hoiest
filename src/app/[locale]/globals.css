@@ -408,6 +408,16 @@ h1, h2, h3, h4, p, figure {
   background: var(--bg);
 }
 
+/* Drawn over the image so white covers still read against the panel */
+.project-card__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 .project-card__cover img {
   transition: transform 0.6s cubic-bezier(0.075, 0.82, 0.165, 1);
 }

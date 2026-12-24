@@ -25,19 +25,15 @@ function parseTab(param: string | null): Tab {
 
 interface ProjectTabsProps {
   projects: Project[];
-  limit?: number;
-  showViewMore?: boolean;
 }
 
-function ProjectTabsContent({projects, limit, showViewMore}: ProjectTabsProps) {
+function ProjectTabsContent({projects}: ProjectTabsProps) {
   const t = useTranslations('work');
-  const tCommon = useTranslations('common');
   const activeTab = parseTab(useSearchParams().get('tab'));
 
   const visibleProjects = projects
     .map((project, index) => ({project, index}))
-    .filter(({project}) => activeTab === 'all' || project.tags_en.includes(TAB_TAGS[activeTab]))
-    .slice(0, limit);
+    .filter(({project}) => activeTab === 'all' || project.tags_en.includes(TAB_TAGS[activeTab]));
 
   return (
     <>
@@ -53,18 +49,12 @@ function ProjectTabsContent({projects, limit, showViewMore}: ProjectTabsProps) {
       </div>
 
       <div className="projects-masonry">
-        {visibleProjects.map(({project, index}) => (
+        {visibleProjects.map(({project, index}, position) => (
           <div key={index} className="projects-masonry__item">
-            <ProjectCard project={project} index={index} />
+            <ProjectCard project={project} index={index} eager={position < 2} />
           </div>
         ))}
       </div>
-
-      {showViewMore && (
-        <div className="projects-more">
-          <Link href={tabHref(activeTab)}>{tCommon('btn_read_more')}</Link>
-        </div>
-      )}
     </>
   );
 }

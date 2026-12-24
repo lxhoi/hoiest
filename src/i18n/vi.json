@@ -22,8 +22,7 @@
     "slider": ["Nhận diện thương hiệu", "Thiết kế chữ", "Key Visual"]
   },
   "common": {
-    "btn_back": "Quay lại trang chủ",
-    "btn_read_more": "Xem thêm"
+    "btn_back": "Quay lại trang chủ"
   },
   "about": {
     "title": "GIỚI THIỆU",

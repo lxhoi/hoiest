@@ -1,9 +1,20 @@
 {
   "nav": {
+    "home": "Trang chủ",
     "work": "Dự án",
     "archives": "Lưu trữ",
     "about": "Giới thiệu",
     "contact": "Liên hệ"
+  },
+  "sidebar": {
+    "nav_label": "Điều hướng chính",
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng",
+    "open_menu": "Mở menu",
+    "close_menu": "Đóng menu",
+    "copy_email": "Sao chép email",
+    "copied": "Đã sao chép!",
+    "switch_language": "Chuyển sang tiếng Anh"
   },
   "hero": {
     "contact": "Liên hệ",
@@ -49,9 +60,12 @@
     }
   },
   "work": {
-    "title": "TẤT CẢ DỰ ÁN",
+    "title": "Tất cả dự án",
+    "view_project": "Xem dự án",
+    "filter_label": "Lọc dự án",
     "project_other": "Dự án khác",
     "tabs": {
+      "all": "Tất cả",
       "branding": "Nhận diện thương hiệu",
       "ui_ux": "Bao bì",
       "packaging": "Bao bì"

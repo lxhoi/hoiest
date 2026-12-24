@@ -1111,6 +1111,32 @@ h1, h2, h3, h4, p, figure {
   gap: 28px;
 }
 
+/* Offset lines the first icon up with the nav icons */
+.sidebar__socials {
+  display: flex;
+  margin-left: 4px;
+}
+
+.sidebar__socials a {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.sidebar__socials a:hover {
+  color: var(--black);
+}
+
+.sidebar__socials svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+}
+
 .sidebar__item {
   display: flex;
   flex-shrink: 0;
@@ -1262,6 +1288,15 @@ h1, h2, h3, h4, p, figure {
     transition: left var(--shell-ease);
   }
 
+  .shell[data-collapsed='true'] .sidebar__socials {
+    flex-direction: column;
+    width: 32px;
+  }
+
+  .shell[data-collapsed='true'] .sidebar__socials a {
+    flex-basis: 28px;
+  }
+
   .shell[data-collapsed='true'] .sidebar__status {
     opacity: 0;
   }
@@ -1328,6 +1363,20 @@ h1, h2, h3, h4, p, figure {
   .sidebar__item {
     height: 40px;
     font-size: 16px;
+  }
+
+  .sidebar__socials {
+    margin-left: -2px;
+  }
+
+  .sidebar__socials a {
+    flex-basis: 44px;
+    height: 44px;
+  }
+
+  .sidebar__socials svg {
+    width: 20px;
+    height: 20px;
   }
 
   .sidebar__brand {

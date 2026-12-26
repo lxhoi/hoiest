@@ -400,7 +400,7 @@ h1, h2, h3, h4, p, figure {
   pointer-events: none;
 }
 
-.project-card__cover:not([data-eager]) img {
+.project-card__cover:not([data-eager]) :is(img, video) {
   animation: cover-in 0.6s ease-out;
 }
 
@@ -410,7 +410,7 @@ h1, h2, h3, h4, p, figure {
   }
 }
 
-.project-card__cover img {
+.project-card__cover :is(img, video) {
   transition: transform 0.6s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
@@ -446,7 +446,7 @@ h1, h2, h3, h4, p, figure {
   transition: transform 0.3s;
 }
 
-.project-card:hover .project-card__cover img {
+.project-card:hover .project-card__cover :is(img, video) {
   transform: scale(1.03);
 }
 

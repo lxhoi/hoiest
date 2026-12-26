@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import Image from 'next/image';
+import CoverVideo from './CoverVideo';
 
 interface Props {
   src: string;
@@ -10,7 +11,7 @@ interface Props {
 }
 
 /**
- * Requests its image only when the cover is about to scroll into view. Browsers' own
+ * Requests its image or video only when the cover is about to scroll into view. Browsers' own
  * lazy loading starts thousands of pixels early, and some covers are GIFs of 8-26 MB.
  */
 export default function LazyCover({src, eager = false}: Props) {
@@ -29,17 +30,20 @@ export default function LazyCover({src, eager = false}: Props) {
 
   return (
     <div ref={box} className="project-card__cover" data-eager={eager || undefined}>
-      {near && (
-        <Image
-          src={src}
-          alt=""
-          fill
-          unoptimized
-          loading="eager"
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, 50vw"
-        />
-      )}
+      {near &&
+        (src.endsWith('.mp4') ? (
+          <CoverVideo src={src} />
+        ) : (
+          <Image
+            src={src}
+            alt=""
+            fill
+            unoptimized
+            loading="eager"
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        ))}
     </div>
   );
 }

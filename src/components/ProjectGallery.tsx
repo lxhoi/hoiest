@@ -10,7 +10,11 @@ interface Props {
 }
 
 const isVideo = (file: string) => file.endsWith('.mp4');
-/** Each video has a still beside it: 00.mp4 goes with 00-poster.jpg. */
+/**
+ * Each video has two files beside it. 00.mp4 is the full version for the lightbox,
+ * 00-preview.mp4 a light, silent one for the page, and 00-poster.jpg a still.
+ */
+const previewOf = (file: string) => file.replace(/\.mp4$/, '-preview.mp4');
 const posterOf = (file: string) => file.replace(/\.mp4$/, '-poster.jpg');
 
 export default function ProjectGallery({ project }: Props) {
@@ -63,7 +67,7 @@ export default function ProjectGallery({ project }: Props) {
           >
             {isVideo(img) ? (
               <GalleryVideo
-                src={`${project.folder}/${img}`}
+                src={`${project.folder}/${previewOf(img)}`}
                 poster={`${project.folder}/${posterOf(img)}`}
                 label={`${project.title} - ${idx + 1}`}
               />

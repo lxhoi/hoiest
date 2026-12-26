@@ -8,7 +8,7 @@ interface Props {
   label: string;
 }
 
-/** Silent looping preview. It downloads and plays only while on screen, and stays on its poster for reduced motion. */
+/** Silent looping preview. It starts once the page has loaded, plays only while on screen, and stays on its poster for reduced motion. */
 export default function GalleryVideo({src, poster, label}: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -20,8 +20,13 @@ export default function GalleryVideo({src, poster, label}: Props) {
       if (entry.isIntersecting) video.play().catch(() => {});
       else video.pause();
     });
-    observer.observe(video);
-    return () => observer.disconnect();
+    const start = () => observer.observe(video);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, {once: true});
+    return () => {
+      window.removeEventListener('load', start);
+      observer.disconnect();
+    };
   }, []);
 
   return (

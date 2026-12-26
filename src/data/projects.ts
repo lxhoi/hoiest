@@ -48,8 +48,9 @@ export const projects: Project[] = [
 <p>The color system contrasts deep ocean cobalt blue with high-visibility electric neon lime, balancing marine depth with instant clarity both on the water and on retail shelves. Extending from the mark, two graphic languages anchor the system: flowing fin-and-hook contour line art and tapering horizontal tension-wave bands reminiscent of taut lines cutting through water. Modular neon-highlighted metadata strips organize contact and spec details across letterheads, envelopes, business cards, retail bags, T-STRIKER OFFSET 1/0 blister packs, technical apparel, and flagship signage.</p>
 <p><strong>Brand Role</strong></p>
 <p>Through this identity system, TENSINA moves beyond being a tackle supplier to stand as a dependable technical companion on every voyage. The brand empowers anglers with a disciplined, modern, and performance-driven presence—equipping them with confidence built under tension.</p>`,
-    thumbnail: "01.webp",
+    thumbnail: "thumbnail.mp4",
     images: [
+      "00.mp4",
       "01.webp",
       "02.webp",
       "03.webp",

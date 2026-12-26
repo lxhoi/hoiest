@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import Image from 'next/image';
-import CoverVideo from './CoverVideo';
+import LoopVideo from './LoopVideo';
 
 interface Props {
   src: string;
@@ -32,7 +32,11 @@ export default function LazyCover({src, eager = false}: Props) {
     <div ref={box} className="project-card__cover" data-eager={eager || undefined}>
       {near &&
         (src.endsWith('.mp4') ? (
-          <CoverVideo src={src} />
+          <LoopVideo
+            src={src}
+            poster={src.replace(/\.mp4$/, '.webp')}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         ) : (
           <Image
             src={src}

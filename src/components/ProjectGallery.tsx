@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Project } from '@/data/projects';
-import GalleryVideo from './GalleryVideo';
+import LoopVideo from './LoopVideo';
 
 interface Props {
   project: Project;
@@ -66,10 +66,13 @@ export default function ProjectGallery({ project }: Props) {
             data-index={idx}
           >
             {isVideo(img) ? (
-              <GalleryVideo
+              <LoopVideo
                 src={`${project.folder}/${previewOf(img)}`}
                 poster={`${project.folder}/${posterOf(img)}`}
                 label={`${project.title} - ${idx + 1}`}
+                width={1920}
+                height={1080}
+                className="block w-full h-auto"
               />
             ) : (
               <Image 

@@ -104,6 +104,7 @@ export const projects: Project[] = [
 <p>Through this identity system, SERORI positions itself not merely as an equipment or software vendor, but as a practical, grounded partner in the field. By visually uniting growers, agronomic knowledge, and scalable technology, the brand makes smart farming feel approachable, resilient, and built to grow alongside the people who cultivate the land.</p>`,
     thumbnail: "11.png",
     images: [
+      "00.mp4",
       "11.png",
       "01.png",
       "02.png",

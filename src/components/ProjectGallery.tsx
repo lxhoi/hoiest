@@ -3,10 +3,15 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Project } from '@/data/projects';
+import GalleryVideo from './GalleryVideo';
 
 interface Props {
   project: Project;
 }
+
+const isVideo = (file: string) => file.endsWith('.mp4');
+/** Each video has a still beside it: 00.mp4 goes with 00-poster.jpg. */
+const posterOf = (file: string) => file.replace(/\.mp4$/, '-poster.jpg');
 
 export default function ProjectGallery({ project }: Props) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -40,7 +45,7 @@ export default function ProjectGallery({ project }: Props) {
     // Close if clicking outside the image and interactive elements
     if (
       target.classList.contains('lightbox-dialog') ||
-      (target.closest('.lightbox-figure') && !target.closest('img') && !target.closest('figcaption'))
+      (target.closest('.lightbox-figure') && !target.closest('img, video') && !target.closest('figcaption'))
     ) {
       closeLightbox();
     }
@@ -56,15 +61,23 @@ export default function ProjectGallery({ project }: Props) {
             onClick={() => openLightbox(idx)}
             data-index={idx}
           >
-            <Image 
-              src={`${project.folder}/${img}`}
-              alt={`${project.title} - ${idx + 1}`}
-              width={1200}
-              height={800}
-              unoptimized
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
+            {isVideo(img) ? (
+              <GalleryVideo
+                src={`${project.folder}/${img}`}
+                poster={`${project.folder}/${posterOf(img)}`}
+                label={`${project.title} - ${idx + 1}`}
+              />
+            ) : (
+              <Image 
+                src={`${project.folder}/${img}`}
+                alt={`${project.title} - ${idx + 1}`}
+                width={1200}
+                height={800}
+                unoptimized
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            )}
           </button>
         ))}
       </div>
@@ -92,15 +105,29 @@ export default function ProjectGallery({ project }: Props) {
           
           <figure className="lightbox-figure relative z-[1] w-full h-full m-0 p-8 flex flex-col items-center justify-center max-md:p-4">
             <div className="relative w-full max-w-[90vw] h-[80vh] flex items-center justify-center">
-              <Image 
-                src={`${project.folder}/${project.images[activeIndex]}`}
-                alt={`${project.title} - ${activeIndex + 1}`}
-                fill
-                unoptimized
-                className="object-contain"
-                sizes="100vw"
-                priority
-              />
+              {isVideo(project.images[activeIndex]) ? (
+                <video
+                  key={project.images[activeIndex]}
+                  src={`${project.folder}/${project.images[activeIndex]}`}
+                  poster={`${project.folder}/${posterOf(project.images[activeIndex])}`}
+                  aria-label={`${project.title} - ${activeIndex + 1}`}
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  className="max-w-full max-h-full"
+                />
+              ) : (
+                <Image 
+                  src={`${project.folder}/${project.images[activeIndex]}`}
+                  alt={`${project.title} - ${activeIndex + 1}`}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                  sizes="100vw"
+                  priority
+                />
+              )}
             </div>
             <figcaption className="lightbox-caption mt-4 text-white/80 font-medium tracking-wide text-sm text-center max-w-[80%] max-md:text-xs">
               {project.title} - {activeIndex + 1}

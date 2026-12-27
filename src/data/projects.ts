@@ -7,6 +7,8 @@ export interface Project {
   tags_en: string[];
   images: string[];
   thumbnail?: string;
+  /** Set when the project's videos have sound, so the player shows a sound button. */
+  videoSound?: boolean;
   category: 'branding' | 'ui_ux' | 'packaging';
   about_quote?: string;
   about_quote_en?: string;
@@ -104,6 +106,7 @@ export const projects: Project[] = [
 <p><strong>Brand Role</strong></p>
 <p>Through this identity system, SERORI positions itself not merely as an equipment or software vendor, but as a practical, grounded partner in the field. By visually uniting growers, agronomic knowledge, and scalable technology, the brand makes smart farming feel approachable, resilient, and built to grow alongside the people who cultivate the land.</p>`,
     thumbnail: "thumbnail.mp4",
+    videoSound: true,
     images: [
       "00.mp4",
       "11.png",

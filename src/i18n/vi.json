@@ -17,6 +17,15 @@
     "copied": "Đã sao chép!",
     "switch_language": "Chuyển sang tiếng Anh"
   },
+  "player": {
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "seek": "Tua video",
+    "unmute": "Bật tiếng",
+    "mute": "Tắt tiếng",
+    "fullscreen": "Toàn màn hình",
+    "exit_fullscreen": "Thoát toàn màn hình"
+  },
   "hero": {
     "contact": "Liên hệ",
     "slider": ["Nhận diện thương hiệu", "Thiết kế chữ", "Key Visual"]

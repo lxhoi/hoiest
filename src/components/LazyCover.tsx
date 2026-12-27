@@ -6,6 +6,8 @@ import LoopVideo from './LoopVideo';
 
 interface Props {
   src: string;
+  /** CSS aspect ratio that overrides the one the grid gives the cover. */
+  ratio?: string;
   /** Load straight away, for covers visible when the page opens. */
   eager?: boolean;
 }
@@ -14,7 +16,7 @@ interface Props {
  * Requests its image or video only when the cover is about to scroll into view. Browsers' own
  * lazy loading starts thousands of pixels early, and some covers are GIFs of 8-26 MB.
  */
-export default function LazyCover({src, eager = false}: Props) {
+export default function LazyCover({src, ratio, eager = false}: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
 
@@ -29,7 +31,12 @@ export default function LazyCover({src, eager = false}: Props) {
   }, [near]);
 
   return (
-    <div ref={box} className="project-card__cover" data-eager={eager || undefined}>
+    <div
+      ref={box}
+      className="project-card__cover"
+      style={ratio ? {aspectRatio: ratio} : undefined}
+      data-eager={eager || undefined}
+    >
       {near &&
         (src.endsWith('.mp4') ? (
           <LoopVideo

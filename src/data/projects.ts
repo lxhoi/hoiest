@@ -7,6 +7,8 @@ export interface Project {
   tags_en: string[];
   images: string[];
   thumbnail?: string;
+  /** Fixed shape for the cover, e.g. '16 / 9'. The grid picks one when left out. */
+  thumbnail_ratio?: string;
   category: 'branding' | 'ui_ux' | 'packaging';
   about_quote?: string;
   about_quote_en?: string;
@@ -390,6 +392,7 @@ export const projects: Project[] = [
 <p><strong>Brand Role</strong></p>
 <p>With this identity system, Winola serves not merely as a jewelry brand, but becomes a companion helping every woman confidently express her unique identity. The brand positions itself as flexible enough to adapt across all platforms, strong enough to make an impression at first glance, and profound enough to tell a story—about the modern Vietnamese woman, confidently touching her very own unique mark.</p>`,
     thumbnail: "thumbnail.mp4",
+    thumbnail_ratio: "16 / 9",
     images: [
       "01.webp",
       "02.webp",

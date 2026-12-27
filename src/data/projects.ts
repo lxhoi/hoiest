@@ -344,7 +344,7 @@ export const projects: Project[] = [
 <p>The "KHANSFIT" logotype is designed with bold, solid letterforms and decisive angles—directly reflecting the brand's strong, steadfast spirit, while creating a harmonious visual balance when placed next to the somewhat smoother hexagonal emblem.</p>
 <p><strong>Brand Role</strong></p>
 <p>With this identity system, KHANSFIT serves not just as a gym, but as a space where limits are tested every day, in a sleek, luxurious, and inspiring environment. The brand acts as a steadfast companion, reminding every client that true strength—both physical and mental—does not come from spontaneous bursts of effort, but is built persistently through every workout, every day of unremitting practice.</p>`,
-    thumbnail: "22.gif",
+    thumbnail: "thumbnail.mp4",
     images: [
       "02.webp",
       "08.gif",

@@ -283,9 +283,9 @@ export const projects: Project[] = [
 <p>The system is implemented consistently across all packaging—from roasted coffee bags and pastry boxes to merchandise items like tote bags and thermoses—always maintaining instant recognition thanks to the signature "R" logo. The physical space continues that spirit with orange acting as a striking accent against the warm light wood background, along with matching staff uniforms and digital menu screens, creating a seamless experience from the outside in. On digital platforms, RẠNG's presence is equally consistent and lively, accurately reflecting the brand's youthful, dynamic spirit.</p>
 <p><strong>Brand Role</strong></p>
 <p>With this visual identity system, RẠNG is not merely a coffee brand, but acts as a source of positive energy to kick off every customer's new day. The brand carries a modern Vietnamese spirit—confident, warm, and full of vitality—transforming the enjoyment of a cup of coffee from a daily habit into a truly "radiant" moment, connecting people with the optimism and energy of a fresh start.</p>`,
-    thumbnail: "05-A.gif",
+    thumbnail: "thumbnail.mp4",
     images: [
-      "05-A.gif",
+      "05-A.mp4",
       "05.webp",
       "06.webp",
       "07.webp",

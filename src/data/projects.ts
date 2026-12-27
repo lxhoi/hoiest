@@ -346,6 +346,7 @@ export const projects: Project[] = [
 <p>With this identity system, KHANSFIT serves not just as a gym, but as a space where limits are tested every day, in a sleek, luxurious, and inspiring environment. The brand acts as a steadfast companion, reminding every client that true strength—both physical and mental—does not come from spontaneous bursts of effort, but is built persistently through every workout, every day of unremitting practice.</p>`,
     thumbnail: "thumbnail.mp4",
     images: [
+      "00.mp4",
       "02.webp",
       "08.gif",
       "07.gif",

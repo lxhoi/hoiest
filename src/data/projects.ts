@@ -114,7 +114,7 @@ export const projects: Project[] = [
     images: [
       "00.mp4",
       "01.webp",
-      "vid-1.gif",
+      "vid-1.mp4",
       "02.webp",
       "03.webp",
       "04.webp",
@@ -161,9 +161,9 @@ export const projects: Project[] = [
 <p>The "mézly" wordmark is designed with soft, rounded contours, harmonizing with the fluid spirit of the emblem, while retaining the modernity and sophistication essential for a premium brand. Against a clean white background, the warm burgundy hue of nail polish becomes the primary visual anchor, directly evoking the core material of the industry while conveying a sense of luxury and allure. On the opposite end of the color spectrum, a deep moss green—where the Polish Flow emblem is showcased—brings depth, tranquility, and balance to the vibrancy of the red.</p>
 <p><strong>Brand Role</strong></p>
 <p>Through this visual identity, Mézly Nail Lab positions itself not merely as a beauty destination, but as a space where every customer is invited to slow down and indulge. The brand acts as a sophisticated guide—transforming every nail session into a small ritual, where technical precision and personal emotion are equally respected, and every movement, no matter how small, contributes to a complete and memorable beauty experience.</p>`,
-    thumbnail: "00.gif",
+    thumbnail: "00.mp4",
     images: [
-      "00.gif",
+      "00.mp4",
       "01.webp",
       "02.webp",
       "03.webp",
@@ -349,17 +349,17 @@ export const projects: Project[] = [
     images: [
       "00.mp4",
       "02.webp",
-      "08.gif",
-      "07.gif",
+      "08.mp4",
+      "07.mp4",
       "06.webp",
-      "09.gif",
+      "09.mp4",
       "10.webp",
       "11.webp",
       "12.webp",
       "13.webp",
       "14.webp",
-      "22.gif",
-      "16.gif",
+      "22.mp4",
+      "16.mp4",
       "17.webp",
       "18.webp",
       "21.webp",

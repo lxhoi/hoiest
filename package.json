@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build",
+    "media": "node scripts/media.mjs",
+    "dev": "node scripts/media.mjs && next dev --webpack",
+    "build": "node scripts/media.mjs && next build",
     "start": "next start",
     "lint": "eslint"
   },
@@ -16,7 +17,8 @@
     "next": "16.2.10",
     "next-intl": "^4.13.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

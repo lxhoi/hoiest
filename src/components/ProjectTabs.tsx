@@ -1,14 +1,10 @@
-'use client';
-
-import {Suspense} from 'react';
 import {useTranslations} from 'next-intl';
-import {useSearchParams} from 'next/navigation';
 import ProjectCard from '@/components/ProjectCard';
 import {Project} from '@/data/projects';
 import {Link} from '@/i18n/routing';
 
 const TABS = ['all', 'branding', 'packaging'] as const;
-type Tab = (typeof TABS)[number];
+export type Tab = (typeof TABS)[number];
 
 const TAB_TAGS: Record<Exclude<Tab, 'all'>, string> = {
   branding: 'Branding',
@@ -17,7 +13,7 @@ const TAB_TAGS: Record<Exclude<Tab, 'all'>, string> = {
 
 const tabHref = (tab: Tab) => (tab === 'all' ? '/work' : `/work?tab=${tab}`);
 
-function parseTab(param: string | null): Tab {
+export function parseTab(param?: string | string[]): Tab {
   // Old links use ui_ux for what is now Packaging.
   if (param === 'packaging' || param === 'ui_ux') return 'packaging';
   return param === 'branding' ? 'branding' : 'all';
@@ -25,11 +21,11 @@ function parseTab(param: string | null): Tab {
 
 interface ProjectTabsProps {
   projects: Project[];
+  activeTab?: Tab;
 }
 
-function ProjectTabsContent({projects}: ProjectTabsProps) {
+export default function ProjectTabs({projects, activeTab = 'all'}: ProjectTabsProps) {
   const t = useTranslations('work');
-  const activeTab = parseTab(useSearchParams().get('tab'));
 
   const visibleProjects = projects
     .map((project, index) => ({project, index}))
@@ -56,13 +52,5 @@ function ProjectTabsContent({projects}: ProjectTabsProps) {
         ))}
       </div>
     </>
-  );
-}
-
-export default function ProjectTabs(props: ProjectTabsProps) {
-  return (
-    <Suspense>
-      <ProjectTabsContent {...props} />
-    </Suspense>
   );
 }

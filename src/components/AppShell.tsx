@@ -1,30 +1,24 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useState, useSyncExternalStore} from 'react';
 import Image from 'next/image';
 import {Mail, PanelLeft} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/routing';
-import {SIDEBAR_COOKIE} from '@/lib/sidebar';
+import {isSidebarCollapsed, setSidebarCollapsed, SIDEBAR_SCRIPT, subscribeToSidebar} from '@/lib/sidebar';
 import Sidebar from './Sidebar';
 
 interface Props {
   children: React.ReactNode;
-  defaultCollapsed: boolean;
   projectCount: number;
 }
 
-export default function AppShell({children, defaultCollapsed, projectCount}: Props) {
+export default function AppShell({children, projectCount}: Props) {
   const t = useTranslations('sidebar');
   const tNav = useTranslations('nav');
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  // The page is built ahead of time, so the server cannot know the visitor's choice.
+  const collapsed = useSyncExternalStore(subscribeToSidebar, isSidebarCollapsed, () => false);
   const [open, setOpen] = useState(false);
-
-  const toggleCollapsed = () => {
-    const next = !collapsed;
-    setCollapsed(next);
-    document.cookie = `${SIDEBAR_COOKIE}=${next ? '1' : '0'}; path=/; max-age=31536000; samesite=lax`;
-  };
 
   useEffect(() => {
     if (!open) return;
@@ -46,11 +40,12 @@ export default function AppShell({children, defaultCollapsed, projectCount}: Pro
   }, [open]);
 
   return (
-    <div className="shell" data-collapsed={collapsed} data-open={open}>
+    <div className="shell" data-collapsed={collapsed} data-open={open} suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{__html: SIDEBAR_SCRIPT}} />
       <Sidebar
         collapsed={collapsed}
         projectCount={projectCount}
-        onToggleCollapsed={toggleCollapsed}
+        onToggleCollapsed={() => setSidebarCollapsed(!collapsed)}
         onClose={() => setOpen(false)}
       />
       <button

@@ -2,6 +2,7 @@ import {ArrowRight} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/routing';
 import {Project} from '@/data/projects';
+import {getMedia} from '@/lib/media';
 import LazyCover from './LazyCover';
 
 interface Props {
@@ -16,7 +17,7 @@ export default function ProjectCard({project, index, eager}: Props) {
   return (
     <Link href={`/project/${index}`} className="project-card">
       <LazyCover
-        src={`${project.folder}/${project.thumbnail || project.images[0]}`}
+        cover={getMedia(`${project.folder}/${project.thumbnail || project.images[0]}`)}
         ratio={project.thumbnailRatio}
         eager={eager}
       />

@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# made by scripts/media.mjs
+/public/_media/
+/src/data/media.json
+
 # production
 /build
 

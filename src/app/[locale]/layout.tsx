@@ -1,12 +1,10 @@
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages} from 'next-intl/server';
+import {getMessages, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
-import {cookies} from 'next/headers';
 import {Fraunces, Inter} from 'next/font/google';
 import './globals.css';
 import AppShell from '@/components/AppShell';
-import {SIDEBAR_COOKIE} from '@/lib/sidebar';
 import {projects} from '@/data/projects';
 import Cursor from '@/components/Cursor';
 import SmoothScroll from '@/components/SmoothScroll';
@@ -22,6 +20,8 @@ export const metadata = {
   },
 };
 
+export const generateStaticParams = () => routing.locales.map((locale) => ({locale}));
+
 export default async function LocaleLayout({
   children,
   params
@@ -33,19 +33,19 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as any)) {
     notFound();
   }
+  // Lets the pages be built ahead of time instead of on every visit.
+  setRequestLocale(locale);
  
   // Providing all messages to the client
   // side is the easiest way to get started
   const messages = await getMessages();
-  const cookieStore = await cookies();
-  const sidebarCollapsed = cookieStore.get(SIDEBAR_COOKIE)?.value === '1';
  
   return (
     <html lang={locale} className={`${inter.variable} ${fraunces.variable}`}>
       <body className="font-sans antialiased text-[var(--black)] bg-[var(--bg)] min-h-screen">
         <NextIntlClientProvider messages={messages}>
           <SmoothScroll>
-            <AppShell defaultCollapsed={sidebarCollapsed} projectCount={projects.length}>
+            <AppShell projectCount={projects.length}>
               <main className="flex-1" id="top">
                 {children}
               </main>

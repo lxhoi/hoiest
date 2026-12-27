@@ -62,8 +62,6 @@ img {
   max-width: 100%;
 }
 
-/* Next.js Image handles lazy loading, removing custom opacity to fix blank images */
-
 a {
   color: inherit;
   text-decoration: none;

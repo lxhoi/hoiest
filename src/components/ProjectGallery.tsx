@@ -1,26 +1,28 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { Project } from '@/data/projects';
+import type { Media } from '@/lib/media';
 import LoopVideo from './LoopVideo';
+import Picture from './Picture';
 import VideoPlayer from './VideoPlayer';
 
 interface Props {
-  project: Project;
+  title: string;
+  /** Names the gallery's CSS class, for styles of one project. */
+  slug: string;
+  media: Media[];
+  /** Show videos in the player with controls. */
+  videoPlayer?: boolean;
 }
 
-const isVideo = (file: string) => file.endsWith('.mp4');
-/**
- * Each video has two files beside it. 00.mp4 is the full version for fullscreen and the
- * lightbox, 00-preview.mp4 a light one for the page, and 00-poster.jpg a still.
- */
-const previewOf = (file: string) => file.replace(/\.mp4$/, '-preview.mp4');
-const posterOf = (file: string) => file.replace(/\.mp4$/, '-poster.jpg');
+/** The gallery's width: .container's padding, the sidebar, and at most 1200px. */
+const GALLERY_SIZES = '(min-width: 1632px) 1200px, (min-width: 1024px) calc(90vw - 232px), 90vw';
 
-export default function ProjectGallery({ project }: Props) {
+export default function ProjectGallery({ title, slug, media, videoPlayer }: Props) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const active = media[activeIndex];
 
   const openLightbox = (index: number) => {
     setActiveIndex(index);
@@ -30,7 +32,7 @@ export default function ProjectGallery({ project }: Props) {
   const closeLightbox = () => setLightboxOpen(false);
 
   const moveLightbox = (direction: number) => {
-    setActiveIndex((prev) => (prev + direction + project.images.length) % project.images.length);
+    setActiveIndex((prev) => (prev + direction + media.length) % media.length);
   };
 
   // Keyboard navigation
@@ -58,15 +60,15 @@ export default function ProjectGallery({ project }: Props) {
 
   return (
     <>
-      <div className={`project-gallery mt-10 project-gallery-${project.folder.split('/').pop()}`}>
-        {project.images.map((img, idx) => project.videoPlayer && isVideo(img) ? (
+      <div className={`project-gallery mt-10 project-gallery-${slug}`}>
+        {media.map((item, idx) => videoPlayer && item.type === 'video' ? (
           <VideoPlayer
             key={idx}
             className="gallery-item"
-            src={`${project.folder}/${previewOf(img)}`}
-            fullSrc={`${project.folder}/${img}`}
-            poster={`${project.folder}/${posterOf(img)}`}
-            label={`${project.title} - ${idx + 1}`}
+            src={item.preview}
+            fullSrc={item.src}
+            poster={item.poster}
+            label={`${title} - ${idx + 1}`}
             suspended={lightboxOpen}
           />
         ) : (
@@ -76,24 +78,22 @@ export default function ProjectGallery({ project }: Props) {
             onClick={() => openLightbox(idx)}
             data-index={idx}
           >
-            {isVideo(img) ? (
+            {item.type === 'video' ? (
               <LoopVideo
-                src={`${project.folder}/${previewOf(img)}`}
-                poster={`${project.folder}/${posterOf(img)}`}
-                label={`${project.title} - ${idx + 1}`}
+                src={item.preview}
+                poster={item.poster}
+                label={`${title} - ${idx + 1}`}
                 width={1920}
                 height={1080}
                 className="block w-full h-auto"
               />
             ) : (
-              <Image 
-                src={`${project.folder}/${img}`}
-                alt={`${project.title} - ${idx + 1}`}
-                width={1200}
-                height={800}
-                unoptimized
+              <Picture
+                image={item}
+                alt={`${title} - ${idx + 1}`}
+                priority={idx === 0}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes={GALLERY_SIZES}
               />
             )}
           </button>
@@ -110,7 +110,7 @@ export default function ProjectGallery({ project }: Props) {
           
           <div className="lightbox-toolbar absolute top-0 left-0 w-full p-4 flex justify-between items-center z-10 bg-gradient-to-b from-black/50 to-transparent">
             <div className="lightbox-counter text-white/70 font-semibold tracking-wider text-sm ml-4 font-mono">
-              {activeIndex + 1} / {project.images.length}
+              {activeIndex + 1} / {media.length}
             </div>
             <button className="lightbox-close w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white border-none cursor-pointer transition-transform hover:scale-110 active:scale-95 mr-2" onClick={closeLightbox} aria-label="Close lightbox">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -123,21 +123,21 @@ export default function ProjectGallery({ project }: Props) {
           
           <figure className="lightbox-figure relative z-[1] w-full h-full m-0 p-8 flex flex-col items-center justify-center max-md:p-4">
             <div className="relative w-full max-w-[90vw] h-[80vh] flex items-center justify-center">
-              {project.videoPlayer && isVideo(project.images[activeIndex]) ? (
+              {videoPlayer && active.type === 'video' ? (
                 <VideoPlayer
-                  key={project.images[activeIndex]}
+                  key={active.src}
                   className="lightbox-player"
-                  src={`${project.folder}/${project.images[activeIndex]}`}
-                  poster={`${project.folder}/${posterOf(project.images[activeIndex])}`}
-                  label={`${project.title} - ${activeIndex + 1}`}
+                  src={active.src}
+                  poster={active.poster}
+                  label={`${title} - ${activeIndex + 1}`}
                   startWithSound
                 />
-              ) : isVideo(project.images[activeIndex]) ? (
+              ) : active.type === 'video' ? (
                 <video
-                  key={project.images[activeIndex]}
-                  src={`${project.folder}/${project.images[activeIndex]}`}
-                  poster={`${project.folder}/${posterOf(project.images[activeIndex])}`}
-                  aria-label={`${project.title} - ${activeIndex + 1}`}
+                  key={active.src}
+                  src={active.src}
+                  poster={active.poster}
+                  aria-label={`${title} - ${activeIndex + 1}`}
                   controls
                   autoPlay
                   loop
@@ -145,19 +145,18 @@ export default function ProjectGallery({ project }: Props) {
                   className="max-w-full max-h-full"
                 />
               ) : (
-                <Image 
-                  src={`${project.folder}/${project.images[activeIndex]}`}
-                  alt={`${project.title} - ${activeIndex + 1}`}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                  sizes="100vw"
+                <Picture
+                  key={active.src}
+                  image={active}
+                  alt={`${title} - ${activeIndex + 1}`}
+                  className="absolute inset-0 w-full h-full object-contain"
+                  sizes="90vw"
                   priority
                 />
               )}
             </div>
             <figcaption className="lightbox-caption mt-4 text-white/80 font-medium tracking-wide text-sm text-center max-w-[80%] max-md:text-xs">
-              {project.title} - {activeIndex + 1}
+              {title} - {activeIndex + 1}
             </figcaption>
           </figure>
 

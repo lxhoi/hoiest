@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import type { Project } from '@/data/projects';
 import { Link } from '@/i18n/routing';
 
 interface ProjectHeaderProps {
-  project: Project;
+  title: string;
   desc: string;
   tags: string[];
   aboutQuote?: string;
@@ -13,7 +12,7 @@ interface ProjectHeaderProps {
   children?: React.ReactNode;
 }
 
-export default function ProjectHeader({ project, desc, tags, aboutQuote, aboutContent, children }: ProjectHeaderProps) {
+export default function ProjectHeader({ title, desc, tags, aboutQuote, aboutContent, children }: ProjectHeaderProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
 
@@ -32,7 +31,7 @@ export default function ProjectHeader({ project, desc, tags, aboutQuote, aboutCo
   return (
     <div className="project-header-container relative">
       <div className="detail-header" style={{ borderBottom: 'none', marginBottom: '20px' }}>
-        <h1 className="detail-title" style={{ width: '100%', marginBottom: '20px' }}>{project.title}</h1>
+        <h1 className="detail-title" style={{ width: '100%', marginBottom: '20px' }}>{title}</h1>
       </div>
       
       <div className="relative w-full h-full">

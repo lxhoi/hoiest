@@ -1,7 +1,7 @@
-import {useTranslations} from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
+import { getMedia } from '@/lib/media';
 import ProjectGallery from '@/components/ProjectGallery';
 import ProjectCard from '@/components/ProjectCard';
 import ProjectHeader from '@/components/ProjectHeader';
@@ -10,6 +10,7 @@ interface Props {
   params: Promise<{ locale: string; id: string }>;
 }
 
+export const generateStaticParams = () => projects.map((_, index) => ({ id: String(index) }));
 
 export async function generateMetadata({ params }: Props) {
   const { locale, id } = await params;
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { locale, id } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({locale, namespace: 'work'});
   const projectIndex = parseInt(id, 10);
   const project = projects[projectIndex];
@@ -49,8 +51,13 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <div className="container">
-      <ProjectHeader project={project} desc={desc} tags={tags} aboutQuote={aboutQuote} aboutContent={aboutContent}>
-        <ProjectGallery project={project} />
+      <ProjectHeader title={project.title} desc={desc} tags={tags} aboutQuote={aboutQuote} aboutContent={aboutContent}>
+        <ProjectGallery
+          title={project.title}
+          slug={project.folder.split('/').pop()!}
+          media={project.images.map((file) => getMedia(`${project.folder}/${file}`))}
+          videoPlayer={project.videoPlayer}
+        />
       </ProjectHeader>
 
       <section className="other-projects">

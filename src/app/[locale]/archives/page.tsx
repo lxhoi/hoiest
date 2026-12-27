@@ -1,7 +1,12 @@
-import { useTranslations } from 'next-intl';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 
-export default function ArchivesPage() {
-  const tNav = useTranslations('nav');
+interface Props {
+  params: Promise<{locale: string}>;
+}
+
+export default async function ArchivesPage({params}: Props) {
+  setRequestLocale((await params).locale);
+  const tNav = await getTranslations('nav');
 
   return (
     <div className="projects-container container">

@@ -1,11 +1,12 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import Image from 'next/image';
+import type {Media} from '@/lib/media';
 import LoopVideo from './LoopVideo';
+import Picture from './Picture';
 
 interface Props {
-  src: string;
+  cover: Media;
   /** CSS aspect ratio that overrides the one the grid gives the cover. */
   ratio?: string;
   /** Load straight away, for covers visible when the page opens. */
@@ -14,9 +15,9 @@ interface Props {
 
 /**
  * Requests its image or video only when the cover is about to scroll into view. Browsers' own
- * lazy loading starts thousands of pixels early, and some covers are GIFs of 8-26 MB.
+ * lazy loading starts thousands of pixels early, and most covers are videos.
  */
-export default function LazyCover({src, ratio, eager = false}: Props) {
+export default function LazyCover({cover, ratio, eager = false}: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
 
@@ -38,21 +39,19 @@ export default function LazyCover({src, ratio, eager = false}: Props) {
       data-eager={eager || undefined}
     >
       {near &&
-        (src.endsWith('.mp4') ? (
+        (cover.type === 'video' ? (
           <LoopVideo
-            src={src}
-            poster={src.replace(/\.mp4$/, '.webp')}
+            src={cover.preview}
+            poster={cover.poster}
             className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
-          <Image
-            src={src}
+          <Picture
+            image={cover}
             alt=""
-            fill
-            unoptimized
-            loading="eager"
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            priority
+            className="absolute inset-0 w-full h-full object-cover"
+            sizes="(min-width: 768px) 50vw, 90vw"
           />
         ))}
     </div>

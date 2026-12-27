@@ -389,6 +389,7 @@ export const projects: Project[] = [
 <p>The primary color palette, featuring a warm peach and a deep navy purple, creates a sophisticated contrast: peach brings a sense of approachability and femininity, while navy asserts luxury and reliability. On advertising materials, the identity system expands flexibly—from close-up portraits celebrating the natural beauty of women wearing the jewelry, to concise messages like "Touch – Your Unique Mark" set against deep, dark backgrounds, creating a striking and emotionally rich visual effect.</p>
 <p><strong>Brand Role</strong></p>
 <p>With this identity system, Winola serves not merely as a jewelry brand, but becomes a companion helping every woman confidently express her unique identity. The brand positions itself as flexible enough to adapt across all platforms, strong enough to make an impression at first glance, and profound enough to tell a story—about the modern Vietnamese woman, confidently touching her very own unique mark.</p>`,
+    thumbnail: "thumbnail.mp4",
     images: [
       "01.webp",
       "02.webp",

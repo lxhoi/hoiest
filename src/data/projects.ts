@@ -224,6 +224,7 @@ export const projects: Project[] = [
 <p>The color palette is drawn directly from the materials of the environment: the deep moss green of shaded foliage, the soft cream beige of sand and sunlight. This combination creates a warm, earthy foundation, allowing the brand to step back into the landscape rather than competing with it. Throughout the customer's journey, botanical motifs inspired by palm rows flexibly appear and recede, establishing a consistent yet unrigid visual rhythm.</p>
 <p><strong>Brand Role</strong></p>
 <p>With this identity system, SASON serves not merely as a resort, but as an invitation—where every guest is encouraged to let go of the hurried pace of life and immerse themselves in the slow rhythm of nature. The brand acts as a subtle guide, ensuring that from the moment of arrival to the time of departure, every experience is seamless, relaxing, and distinctly memorable—a luxury defined not by extravagance, but by harmony.</p>`,
+    thumbnail: "thumbnail.mp4",
     images: [
       "01.webp",
       "02.webp",

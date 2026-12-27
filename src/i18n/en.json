@@ -17,6 +17,15 @@
     "copied": "Copied!",
     "switch_language": "Switch to Vietnamese"
   },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "unmute": "Unmute",
+    "mute": "Mute",
+    "fullscreen": "Fullscreen",
+    "exit_fullscreen": "Exit fullscreen"
+  },
   "hero": {
     "contact": "Contact",
     "slider": ["Brand Identity", "Lettering", "Key Visual"]

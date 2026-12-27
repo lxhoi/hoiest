@@ -17,7 +17,7 @@ export default function ProjectCard({project, index, eager}: Props) {
     <Link href={`/project/${index}`} className="project-card">
       <LazyCover
         src={`${project.folder}/${project.thumbnail || project.images[0]}`}
-        ratio={project.thumbnail_ratio}
+        ratio={project.thumbnailRatio}
         eager={eager}
       />
       <p className="project-card__tags">{project.tags_en.join(', ')}</p>

@@ -8,7 +8,9 @@ export interface Project {
   images: string[];
   thumbnail?: string;
   /** Fixed shape for the cover, e.g. '16 / 9'. The grid picks one when left out. */
-  thumbnail_ratio?: string;
+  thumbnailRatio?: string;
+  /** Show the project's videos in the player with controls. Their files must have sound. */
+  videoPlayer?: boolean;
   category: 'branding' | 'ui_ux' | 'packaging';
   about_quote?: string;
   about_quote_en?: string;
@@ -71,54 +73,60 @@ export const projects: Project[] = [
     category: 'branding',
   },
   {
-    title: "SERORI",
-    folder: "/projects/serori",
-    description:
-      "SERORI là dự án nhận diện thương hiệu cho một thương hiệu nông nghiệp thông minh, kết hợp chuyên môn canh tác và công nghệ thực tiễn nhằm nâng cao năng suất, tối ưu tài nguyên và hướng tới hệ thống nông nghiệp bền vững. Bộ nhận diện khai thác ngôn ngữ đồ họa nhánh cây kết hợp mạch dẫn, sắc xanh rừng sâu và kem lá nhạt, triển khai đồng bộ từ văn phòng phẩm, ấn phẩm chiến dịch, biển bảng ngoài trời đến không gian văn phòng và trang bị thực địa.",
-    description_en:
-      "SERORI is a brand identity project for a smart agriculture brand that bridges agronomic expertise and practical technology to boost crop yields, optimize farm resources, and build more resilient food systems. Built around a branching stem-and-circuit visual language, deep forest green, and pale sage cream, the identity scales cohesively across stationery, campaign posters, outdoor billboards, glass office signage, team apparel, and field equipment.",
-    tags: ["Nhận diện thương hiệu"],
-    tags_en: ["Branding"],
-    about_quote: "Từ đồng ruộng đến tương lai nông nghiệp thông minh",
-    about_content: `<p><strong>Khai thác Brief</strong></p>
-<p>SERORI (dự án ý tưởng phục vụ thực hành thiết kế) đặt ra bài toán xây dựng hệ thống nhận diện thương hiệu cho một đơn vị nông nghiệp thông minh—nơi chuyên môn nông học và công nghệ thực tiễn đồng hành cùng nhà vườn và doanh nghiệp nông nghiệp xuyên suốt chu kỳ canh tác. Mục tiêu cốt lõi của thương hiệu là cải thiện năng suất và chất lượng mùa vụ, sử dụng nước và vật tư đầu vào hiệu quả hơn, giảm thất thoát cũng như chi phí vận hành, đồng thời cung cấp dữ liệu rõ ràng cho các quyết định hằng ngày trên đồng ruộng. Thách thức thiết kế nằm ở việc tạo ra một hệ thống thị giác vừa mang tinh thần kỹ thuật chính xác, vừa đủ gần gũi để hiện diện tự nhiên từ văn phòng hiện đại đến vườn cây thực địa.</p>
+    title: "Yummy Feast",
+    folder: "/projects/yummy-feast",
+    description: "Yummy Feast là dòng thức ăn dạng thanh hoàn chỉnh cho mèo, dành cho những người nuôi mèo coi trọng dinh dưỡng khoa học nhưng vẫn ưu tiên sự tiện lợi trong từng bữa ăn. Thay vì mượn hình ảnh hấp dẫn vị giác quen thuộc của ngành hàng, Yummy Feast chọn ngôn ngữ thị giác gần với nhãn dinh dưỡng—rõ ràng, có số liệu, đáng tin cậy—để khẳng định vị thế một bữa ăn chính hoàn chỉnh, chứ không đơn thuần là một món snack cho mèo.",
+    description_en: "Yummy Feast is a complete bar-form cat food designed for cat owners who prioritize scientific nutrition while valuing convenience in every meal. Rather than borrowing the familiar, appetite-appealing imagery of the pet food category, Yummy Feast adopts a visual language closer to nutrition labels—clear, data-driven, and trustworthy—to establish itself as a complete primary meal, not merely a pet snack.",
+    tags: ["Nhận diện thương hiệu", "Bao bì"],
+    tags_en: ["Branding", "Packaging"],
+    about_quote_en: "Every stick is a complete meal",
+    about_content_en: `<p>In a pet food category crowded with images of raw meat and loud nutritional claims, Yummy Feast set out to speak a different language—one closer to the clarity of a nutrition label than the noise of a snack aisle. Developed as a complete meal in stick form for cats, Yummy Feast is aimed at owners who take feline nutrition seriously, and who value convenience without compromising on rigor.</p>
+<p><strong>The Brief</strong></p>
+<p>The brief presented a layered challenge. Packaging needed to work across two very different formats—a 300g zip pouch and a 20g single stick—while maintaining a single, coherent brand identity between them. At the same time, the design had to foreground three core nutritional metrics (37% real meat, 58% animal protein, 5000mg/kg probiotics) with scientific clarity, and clearly differentiate four flavour variants for instant shelf recognition. Underlying all of this was a positioning ambition: Yummy Feast wanted to be understood not as a treat, but as a complete, primary meal—modern, science-led, and trustworthy.</p>
 <p><strong>Insight</strong></p>
-<p>Trong ngành nông nghiệp công nghệ cao, nhiều thương hiệu thường rơi vào một trong hai thái cực: hoặc quá khô khan với ngôn ngữ công nghệ lạnh lẽo, xa rời người nông dân trực tiếp canh tác; hoặc quá mộc mạc theo lối nông sản truyền thống, thiếu đi sức thuyết phục về khoa học cây trồng và khả năng mở rộng quy mô. Thực tế, người làm nông hiện đại không cần những lời hứa hẹn hào nhoáng—họ cần những giải pháp dễ tiếp cận, thích nghi tốt với điều kiện canh tác bản địa và kết nối liền mạch giữa tri thức, công nghệ và đất đai. Cơ hội cho SERORI là tìm ra một ngôn ngữ thị giác nơi "tự nhiên" và "kỹ thuật" không đối lập, mà nảy nở từ cùng một gốc rễ.</p>
+<p>Looking at the category, most cat food packaging leans on appetite appeal—glossy photography of meat, warm lighting, sensory cues designed to trigger a purchase on instinct. But the owners Yummy Feast wanted to reach were making a different kind of decision: one based on information, not impulse. They read labels. They compare protein percentages. For them, packaging that looks like a snack undermines the very credibility the product is trying to build. The opportunity was to borrow the visual vocabulary of nutrition science itself, and apply it to a category that rarely uses it.</p>
 <p><strong>Big Idea</strong></p>
-<p>Từ insight đó, ý tưởng lớn được định hình xoay quanh tinh thần <em>"Từ đồng ruộng đến tương lai nông nghiệp thông minh"</em> (<em>Grow smarter with us</em>). Toàn bộ hệ nhận diện được xây dựng như một hệ sinh thái kết nối liên thông—nơi mọi hạt giống tri thức và giải pháp kỹ thuật bắt rễ từ nhu cầu thực tế của nhà nông, vươn nhánh và lan tỏa thành mùa màng bền vững.</p>
-<p><strong>Concept & Hình ảnh hiện lên</strong></p>
-<p>Trái tim của hệ nhận diện là biểu tượng chữ "S" cách điệu đặt trong khung hình thoi vững chãi, được cấu thành từ các dải gấp góc cạnh đan xen—vừa gợi liên tưởng đến dáng lá non, luống cây trồng theo hàng lối, vừa mang cấu trúc chuẩn xác của mạch dẫn công nghệ. Sánh đôi cùng biểu tượng là wordmark "SERORI" sử dụng kiểu chữ sans-serif hình học hiện đại, nổi bật với nét chấm vát chéo phía trên chữ "I" như một chồi lá vươn lên.</p>
-<p>Hệ thống đồ họa mở rộng từ sơ đồ tư duy <em>root → seed → branches → spread → smart farming → solutions → rise → agriculture → technology</em>: những đường nét mảnh nối tiếp nhau với góc bo tròn mềm mại, rẽ nhánh như thân cây đang sinh trưởng song hành cùng cấu trúc mạng lưới dữ liệu. Bổ trợ cho hệ đường nét này là họa tiết gân lá hữu cơ (leaf venation), tạo chiều sâu vật liệu khi ứng dụng lên mảng kính văn phòng, thẻ treo thực địa và ấn phẩm truyền thông.</p>
-<p>Bảng màu chủ đạo xoay quanh hai sắc thái tương phản tinh tế: xanh rừng sâu (deep forest green) đại diện cho sức sống cây trồng, chuyên môn vững vàng và sự bền vững; kết hợp cùng tông kem lá nhạt (pale sage cream) mang lại cảm giác thoáng đãng, sạch sẽ và ánh sáng sớm mai. Trên nền hệ thống đó, các thông điệp trụ cột như <em>Smart Farming</em>, <em>Agri Solutions / Expert Support</em> và <em>Growth Driven</em> được tổ chức thành bố cục ba cột rõ ràng, xuất hiện nhất quán từ danh thiếp hai mặt đặt giữa luống bắp cải đọng sương, loạt poster chiến dịch mùa vụ, túi đựng, biển bảng ngoài trời, lối vào văn phòng kính cho đến đồng phục, găng tay, mũ lưỡi trai và thẻ đeo của đội ngũ kỹ sư tại vườn cây ăn trái.</p>
-<p><strong>Vai trò thương hiệu</strong></p>
-<p>Với hệ thống nhận diện này, SERORI không chỉ dừng lại ở hình ảnh một nhà cung cấp công nghệ nông nghiệp, mà đóng vai trò như một người đồng hành đáng tin cậy trên từng thửa ruộng và khu vườn. Thương hiệu trở thành cầu nối giữa nhà nông, tri thức nông học và công nghệ ứng dụng—biến khái niệm nông nghiệp thông minh từ một thuật ngữ kỹ thuật thành những giải pháp thiết thực, dễ hiểu và giàu sức sống trong đời sống canh tác hằng ngày.</p>`,
-    about_quote_en: "From field to future, smarter agriculture",
-    about_content_en: `<p><strong>The Brief</strong></p>
-<p>SERORI (a fictional brand concept created for design practice) set out to establish a complete visual identity for a smart agriculture brand—one that brings agricultural expertise and practical technology together to support farms and agribusinesses across the entire growing cycle. The brand's core goals are clear: improve crop yield and quality, use water and farm inputs more efficiently, reduce avoidable losses and operating costs, and equip growers with clearer information for day-to-day decisions. The design challenge was to build an identity system precise enough to communicate agri-tech credibility, yet grounded enough to belong naturally from modern offices to real orchard fields.</p>
-<p><strong>Insight</strong></p>
-<p>Across the agri-tech landscape, visual identities often split into two extremes: overly clinical technology aesthetics that feel distant from everyday farming realities, or overly rustic agricultural tropes that fail to convey crop science and scalability. Yet modern growers are looking for accessible, scalable solutions that work in real local conditions—tools that connect land, knowledge, and engineering seamlessly. The opportunity for SERORI was to craft a visual language where botanical growth and technical precision originate from the exact same root.</p>
-<p><strong>Big Idea</strong></p>
-<p>From this insight, the big idea took shape around the promise <em>"From field to future, smarter agriculture"</em> (<em>Grow smarter with us</em>). The entire identity behaves like a living, interconnected system—where practical solutions take root in real field conditions, branch outward, and support resilient, resource-efficient farming.</p>
+<p>The result is a guiding idea: <em>"Every stick is a complete meal."</em> The entire packaging system was built to communicate a sense of being scientific, clean, and substantial at first glance, in the same way nutritional products present information: precise, data-backed, and easy to trust.</p>
 <p><strong>Concept & Visual Identity</strong></p>
-<p>At the center of the identity sits a geometric diamond monogram formed by interlocking angular ribbons shaping an "S"—evoking both folded leaves or cultivated crop rows and the structured geometry of circuit pathways. It is paired with the "SERORI" wordmark in a clean geometric sans-serif, anchored by a diagonally sliced accent above the "I" that recalls an upward-growing leaf tip.</p>
-<p>The graphic language expands from the brand's <em>root → seed → branches → spread → smart farming → solutions → rise → agriculture → technology</em> diagram: crisp linear stems with smooth rounded bends branch outward like growing shoots mapped onto a data network. Balancing these clean structural lines is an intricate organic leaf-vein texture, adding tactile depth across frosted office glass, field tags, and outdoor displays.</p>
-<p>The color palette pairs deep forest green—conveying healthy crops, agronomic authority, and sustainability—with pale sage cream for clarity, daylight openness, and contrast. Across every touchpoint, a disciplined three-pillar typographic grid (<em>Smart Farming</em>, <em>Agri Solutions / Expert Support</em>, <em>Growth Driven</em>) unifies two-sided business cards photographed on dewy cabbage leaves, campaign posters featuring local harvest scenes, branded carry bags, roadside billboards, modern glass office entrances, team t-shirts, work gloves, field caps, and orchard harvest wear.</p>
+<p>A softened, minimal cat mascot runs throughout the packaging system, acting as an emotional anchor. Rather than reducing the product to something playful or infantile, the mascot works to humanise what would otherwise be a purely technical presentation—making the brand approachable without undercutting its credibility.</p>
+<p>Colour becomes a functional tool as much as an aesthetic one. Instead of relying on photographic imagery of meat, which tends to clutter the shelf and blur distinctions between products, each flavour is assigned a dedicated colour paired with a flat, iconographic animal illustration—fish, duck, chicken, salmon. This allows a shopper to identify the right variant in an instant, particularly effective when the full range is displayed side by side.</p>
+<p>At the heart of each pack sits a dedicated information block, echoing the visual logic of a nutrition label. The three key figures—37%, 58%, 5000mg—are set within a clean white panel, borrowing directly from the conventions of nutritional and supplement packaging to reinforce a sense of scientific rigor, rather than the aesthetics of a typical pet snack.</p>
+<p>The overall design spirit can be summarised as clean, modern, and trustworthy: a predominantly white base, bold colour blocking, and a confident, rounded sans-serif wordmark work together to create a look that feels contemporary and hygienic—deliberately distinct from the food-photography-driven conventions of traditional pet food packaging.</p>
 <p><strong>Brand Role</strong></p>
-<p>Through this identity system, SERORI positions itself not merely as an equipment or software vendor, but as a practical, grounded partner in the field. By visually uniting growers, agronomic knowledge, and scalable technology, the brand makes smart farming feel approachable, resilient, and built to grow alongside the people who cultivate the land.</p>`,
+<p>Together, these elements position Yummy Feast not as a treat to be indulged in, but as a considered, science-backed meal—one that owners can trust with the same confidence they'd bring to reading a nutrition label for themselves.</p>`,
+    about_quote: "Mỗi thanh là một bữa ăn trọn vẹn",
+    about_content: `<p>Trong một ngành hàng thức ăn thú cưng vốn quen thuộc với hình ảnh thịt tươi sống và những tuyên bố dinh dưỡng phô trương, Yummy Feast chọn một hướng đi khác—gần với ngôn ngữ của nhãn dinh dưỡng khoa học hơn là sự ồn ào của quầy snack. Là dòng thức ăn dạng thanh hoàn chỉnh cho mèo, Yummy Feast hướng đến những người nuôi mèo nghiêm túc với dinh dưỡng, những người coi trọng sự tiện lợi nhưng không đánh đổi tính khoa học.</p>
+<p><strong>Khai thác Brief</strong></p>
+<p>Bài toán đặt ra cho dự án có nhiều lớp. Bao bì cần vận hành trên hai định dạng rất khác nhau—túi zip 300g và thanh lẻ 20g—trong khi vẫn giữ được một hệ nhận diện thương hiệu nhất quán xuyên suốt. Đồng thời, thiết kế phải làm nổi bật ba chỉ số dinh dưỡng cốt lõi (37% thịt nguyên chất, 58% protein động vật, 5000mg/kg Probiotics) với độ rõ ràng mang tính khoa học, và phân biệt rành mạch 4 hương vị để dễ nhận diện trên kệ. Ẩn sau tất cả là một tham vọng định vị: Yummy Feast muốn được hiểu không phải là một món ăn vặt, mà là một bữa ăn chính hoàn chỉnh—hiện đại, có nền tảng khoa học và đáng tin cậy.</p>
+<p><strong>Insight</strong></p>
+<p>Quan sát ngành hàng, phần lớn bao bì thức ăn cho mèo dựa vào sự hấp dẫn vị giác—hình ảnh thịt bóng bẩy, ánh sáng ấm áp, các tín hiệu cảm quan được thiết kế để kích hoạt quyết định mua theo bản năng. Nhưng nhóm khách hàng mà Yummy Feast muốn tiếp cận lại đưa ra quyết định theo một cách khác: dựa trên thông tin, không phải cảm tính. Họ đọc nhãn sản phẩm. Họ so sánh tỷ lệ protein. Với họ, một bao bì trông giống món ăn vặt vô tình làm suy yếu chính độ tin cậy mà sản phẩm đang cố gây dựng. Cơ hội nằm ở việc mượn ngôn ngữ thị giác của khoa học dinh dưỡng, áp dụng vào một ngành hàng vốn hiếm khi sử dụng nó.</p>
+<p><strong>Big Idea</strong></p>
+<p>Từ đó, ý tưởng lớn được hình thành: <em>"Mỗi thanh là một bữa ăn trọn vẹn."</em> Toàn bộ hệ thống bao bì được xây dựng để truyền tải cảm giác khoa học – gọn gàng – đủ chất ngay từ cái nhìn đầu tiên, giống như cách các sản phẩm dinh dưỡng cho người trình bày thông tin: rõ ràng, có số liệu, dễ tin cậy.</p>
+<p><strong>Concept & Hình ảnh hiện lên</strong></p>
+<p>Một mascot mèo cách điệu tối giản xuất hiện xuyên suốt các bao bì như một linh vật thân thiện, giúp "làm mềm" hình ảnh vốn thiên về thông số kỹ thuật, tạo sự gần gũi, dễ thương mà không trẻ con hóa sản phẩm.</p>
+<p>Màu sắc trở thành công cụ chức năng nhiều như một lựa chọn thẩm mỹ. Thay vì dùng hình ảnh nguyên liệu thực tế (thịt, cá) dễ gây rối mắt, dự án chọn hướng illustration phẳng, hình khối động vật nguồn gốc (cá, vịt, gà, cá hồi) kết hợp với một màu chủ đạo riêng biệt cho từng vị. Đây là cách giúp người mua nhận diện dòng sản phẩm trong tích tắc, đặc biệt hiệu quả khi bày dàn hàng trên kệ.</p>
+<p>Ở trung tâm mỗi bao bì là một khối thông tin được bố cục như nhãn dinh dưỡng: ba chỉ số (37% – 58% – 5000mg) được đặt trong khối bảng trắng nổi bật, mô phỏng ngôn ngữ của nhãn dinh dưỡng/thực phẩm chức năng—nhấn mạnh tính "khoa học, đáng tin cậy" hơn là một bao bì thức ăn thú cưng thông thường.</p>
+<p>Tinh thần thiết kế tổng thể có thể tóm gọn trong ba từ khóa: Clean – Modern – Trustworthy. Nền trắng chủ đạo, mảng màu block lớn, typography sans-serif chắc khỏe với chữ "Yummy Feast" bo tròn thân thiện, tạo cảm giác hiện đại, sạch sẽ, khác biệt hẳn với hình ảnh bao bì thức ăn thú cưng truyền thống vốn thường dùng ảnh chụp thực phẩm trực tiếp.</p>
+<p><strong>Vai trò thương hiệu</strong></p>
+<p>Với hệ thống nhận diện này, Yummy Feast không chỉ đóng vai trò một sản phẩm trên kệ hàng, mà trở thành một điểm tựa niềm tin cho người nuôi mèo—nơi khoa học dinh dưỡng được trình bày minh bạch, dễ hiểu, và dễ lựa chọn. Thương hiệu định vị mình như một người bạn đồng hành đáng tin cậy trong hành trình chăm sóc sức khỏe cho mèo, biến mỗi bữa ăn từ một thói quen đơn thuần thành một quyết định được cân nhắc kỹ lưỡng, có cơ sở khoa học rõ ràng—đúng như tinh thần "bữa ăn chính hoàn chỉnh" mà Yummy Feast muốn đại diện.</p>`,
     thumbnail: "thumbnail.mp4",
+    videoPlayer: true,
     images: [
       "00.mp4",
-      "11.png",
-      "01.png",
-      "02.png",
-      "03.png",
-      "04.png",
-      "05.png",
-      "06.png",
-      "07.png",
-      "08.png",
-      "09.png",
-      "10.png"
+      "01.webp",
+      "vid-1.gif",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp",
+      "10.webp",
+      "11.webp",
+      "12-1.webp",
+      "12-2.webp",
     ],
     category: 'branding',
   },
@@ -281,9 +289,9 @@ export const projects: Project[] = [
 <p>The system is implemented consistently across all packaging—from roasted coffee bags and pastry boxes to merchandise items like tote bags and thermoses—always maintaining instant recognition thanks to the signature "R" logo. The physical space continues that spirit with orange acting as a striking accent against the warm light wood background, along with matching staff uniforms and digital menu screens, creating a seamless experience from the outside in. On digital platforms, RẠNG's presence is equally consistent and lively, accurately reflecting the brand's youthful, dynamic spirit.</p>
 <p><strong>Brand Role</strong></p>
 <p>With this visual identity system, RẠNG is not merely a coffee brand, but acts as a source of positive energy to kick off every customer's new day. The brand carries a modern Vietnamese spirit—confident, warm, and full of vitality—transforming the enjoyment of a cup of coffee from a daily habit into a truly "radiant" moment, connecting people with the optimism and energy of a fresh start.</p>`,
-    thumbnail: "05-A.gif",
+    thumbnail: "thumbnail.mp4",
     images: [
-      "05-A.gif",
+      "05-A.mp4",
       "05.webp",
       "06.webp",
       "07.webp",
@@ -392,7 +400,7 @@ export const projects: Project[] = [
 <p><strong>Brand Role</strong></p>
 <p>With this identity system, Winola serves not merely as a jewelry brand, but becomes a companion helping every woman confidently express her unique identity. The brand positions itself as flexible enough to adapt across all platforms, strong enough to make an impression at first glance, and profound enough to tell a story—about the modern Vietnamese woman, confidently touching her very own unique mark.</p>`,
     thumbnail: "thumbnail.mp4",
-    thumbnail_ratio: "16 / 9",
+    thumbnailRatio: "16 / 9",
     images: [
       "01.webp",
       "02.webp",
@@ -419,58 +427,54 @@ export const projects: Project[] = [
     category: 'branding',
   },
   {
-    title: "Yummy Feast",
-    folder: "/projects/yummy-feast",
-    description: "Yummy Feast là dòng thức ăn dạng thanh hoàn chỉnh cho mèo, dành cho những người nuôi mèo coi trọng dinh dưỡng khoa học nhưng vẫn ưu tiên sự tiện lợi trong từng bữa ăn. Thay vì mượn hình ảnh hấp dẫn vị giác quen thuộc của ngành hàng, Yummy Feast chọn ngôn ngữ thị giác gần với nhãn dinh dưỡng—rõ ràng, có số liệu, đáng tin cậy—để khẳng định vị thế một bữa ăn chính hoàn chỉnh, chứ không đơn thuần là một món snack cho mèo.",
-    description_en: "Yummy Feast is a complete bar-form cat food designed for cat owners who prioritize scientific nutrition while valuing convenience in every meal. Rather than borrowing the familiar, appetite-appealing imagery of the pet food category, Yummy Feast adopts a visual language closer to nutrition labels—clear, data-driven, and trustworthy—to establish itself as a complete primary meal, not merely a pet snack.",
-    tags: ["Nhận diện thương hiệu", "Bao bì"],
-    tags_en: ["Branding", "Packaging"],
-    about_quote_en: "Every stick is a complete meal",
-    about_content_en: `<p>In a pet food category crowded with images of raw meat and loud nutritional claims, Yummy Feast set out to speak a different language—one closer to the clarity of a nutrition label than the noise of a snack aisle. Developed as a complete meal in stick form for cats, Yummy Feast is aimed at owners who take feline nutrition seriously, and who value convenience without compromising on rigor.</p>
-<p><strong>The Brief</strong></p>
-<p>The brief presented a layered challenge. Packaging needed to work across two very different formats—a 300g zip pouch and a 20g single stick—while maintaining a single, coherent brand identity between them. At the same time, the design had to foreground three core nutritional metrics (37% real meat, 58% animal protein, 5000mg/kg probiotics) with scientific clarity, and clearly differentiate four flavour variants for instant shelf recognition. Underlying all of this was a positioning ambition: Yummy Feast wanted to be understood not as a treat, but as a complete, primary meal—modern, science-led, and trustworthy.</p>
+    title: "SERORI",
+    folder: "/projects/serori",
+    description:
+      "SERORI là dự án nhận diện thương hiệu cho một thương hiệu nông nghiệp thông minh, kết hợp chuyên môn canh tác và công nghệ thực tiễn nhằm nâng cao năng suất, tối ưu tài nguyên và hướng tới hệ thống nông nghiệp bền vững. Bộ nhận diện khai thác ngôn ngữ đồ họa nhánh cây kết hợp mạch dẫn, sắc xanh rừng sâu và kem lá nhạt, triển khai đồng bộ từ văn phòng phẩm, ấn phẩm chiến dịch, biển bảng ngoài trời đến không gian văn phòng và trang bị thực địa.",
+    description_en:
+      "SERORI is a brand identity project for a smart agriculture brand that bridges agronomic expertise and practical technology to boost crop yields, optimize farm resources, and build more resilient food systems. Built around a branching stem-and-circuit visual language, deep forest green, and pale sage cream, the identity scales cohesively across stationery, campaign posters, outdoor billboards, glass office signage, team apparel, and field equipment.",
+    tags: ["Nhận diện thương hiệu"],
+    tags_en: ["Branding"],
+    about_quote: "Từ đồng ruộng đến tương lai nông nghiệp thông minh",
+    about_content: `<p><strong>Khai thác Brief</strong></p>
+<p>SERORI (dự án ý tưởng phục vụ thực hành thiết kế) đặt ra bài toán xây dựng hệ thống nhận diện thương hiệu cho một đơn vị nông nghiệp thông minh—nơi chuyên môn nông học và công nghệ thực tiễn đồng hành cùng nhà vườn và doanh nghiệp nông nghiệp xuyên suốt chu kỳ canh tác. Mục tiêu cốt lõi của thương hiệu là cải thiện năng suất và chất lượng mùa vụ, sử dụng nước và vật tư đầu vào hiệu quả hơn, giảm thất thoát cũng như chi phí vận hành, đồng thời cung cấp dữ liệu rõ ràng cho các quyết định hằng ngày trên đồng ruộng. Thách thức thiết kế nằm ở việc tạo ra một hệ thống thị giác vừa mang tinh thần kỹ thuật chính xác, vừa đủ gần gũi để hiện diện tự nhiên từ văn phòng hiện đại đến vườn cây thực địa.</p>
 <p><strong>Insight</strong></p>
-<p>Looking at the category, most cat food packaging leans on appetite appeal—glossy photography of meat, warm lighting, sensory cues designed to trigger a purchase on instinct. But the owners Yummy Feast wanted to reach were making a different kind of decision: one based on information, not impulse. They read labels. They compare protein percentages. For them, packaging that looks like a snack undermines the very credibility the product is trying to build. The opportunity was to borrow the visual vocabulary of nutrition science itself, and apply it to a category that rarely uses it.</p>
+<p>Trong ngành nông nghiệp công nghệ cao, nhiều thương hiệu thường rơi vào một trong hai thái cực: hoặc quá khô khan với ngôn ngữ công nghệ lạnh lẽo, xa rời người nông dân trực tiếp canh tác; hoặc quá mộc mạc theo lối nông sản truyền thống, thiếu đi sức thuyết phục về khoa học cây trồng và khả năng mở rộng quy mô. Thực tế, người làm nông hiện đại không cần những lời hứa hẹn hào nhoáng—họ cần những giải pháp dễ tiếp cận, thích nghi tốt với điều kiện canh tác bản địa và kết nối liền mạch giữa tri thức, công nghệ và đất đai. Cơ hội cho SERORI là tìm ra một ngôn ngữ thị giác nơi "tự nhiên" và "kỹ thuật" không đối lập, mà nảy nở từ cùng một gốc rễ.</p>
 <p><strong>Big Idea</strong></p>
-<p>The result is a guiding idea: <em>"Every stick is a complete meal."</em> The entire packaging system was built to communicate a sense of being scientific, clean, and substantial at first glance, in the same way nutritional products present information: precise, data-backed, and easy to trust.</p>
-<p><strong>Concept & Visual Identity</strong></p>
-<p>A softened, minimal cat mascot runs throughout the packaging system, acting as an emotional anchor. Rather than reducing the product to something playful or infantile, the mascot works to humanise what would otherwise be a purely technical presentation—making the brand approachable without undercutting its credibility.</p>
-<p>Colour becomes a functional tool as much as an aesthetic one. Instead of relying on photographic imagery of meat, which tends to clutter the shelf and blur distinctions between products, each flavour is assigned a dedicated colour paired with a flat, iconographic animal illustration—fish, duck, chicken, salmon. This allows a shopper to identify the right variant in an instant, particularly effective when the full range is displayed side by side.</p>
-<p>At the heart of each pack sits a dedicated information block, echoing the visual logic of a nutrition label. The three key figures—37%, 58%, 5000mg—are set within a clean white panel, borrowing directly from the conventions of nutritional and supplement packaging to reinforce a sense of scientific rigor, rather than the aesthetics of a typical pet snack.</p>
-<p>The overall design spirit can be summarised as clean, modern, and trustworthy: a predominantly white base, bold colour blocking, and a confident, rounded sans-serif wordmark work together to create a look that feels contemporary and hygienic—deliberately distinct from the food-photography-driven conventions of traditional pet food packaging.</p>
-<p><strong>Brand Role</strong></p>
-<p>Together, these elements position Yummy Feast not as a treat to be indulged in, but as a considered, science-backed meal—one that owners can trust with the same confidence they'd bring to reading a nutrition label for themselves.</p>`,
-    about_quote: "Mỗi thanh là một bữa ăn trọn vẹn",
-    about_content: `<p>Trong một ngành hàng thức ăn thú cưng vốn quen thuộc với hình ảnh thịt tươi sống và những tuyên bố dinh dưỡng phô trương, Yummy Feast chọn một hướng đi khác—gần với ngôn ngữ của nhãn dinh dưỡng khoa học hơn là sự ồn ào của quầy snack. Là dòng thức ăn dạng thanh hoàn chỉnh cho mèo, Yummy Feast hướng đến những người nuôi mèo nghiêm túc với dinh dưỡng, những người coi trọng sự tiện lợi nhưng không đánh đổi tính khoa học.</p>
-<p><strong>Khai thác Brief</strong></p>
-<p>Bài toán đặt ra cho dự án có nhiều lớp. Bao bì cần vận hành trên hai định dạng rất khác nhau—túi zip 300g và thanh lẻ 20g—trong khi vẫn giữ được một hệ nhận diện thương hiệu nhất quán xuyên suốt. Đồng thời, thiết kế phải làm nổi bật ba chỉ số dinh dưỡng cốt lõi (37% thịt nguyên chất, 58% protein động vật, 5000mg/kg Probiotics) với độ rõ ràng mang tính khoa học, và phân biệt rành mạch 4 hương vị để dễ nhận diện trên kệ. Ẩn sau tất cả là một tham vọng định vị: Yummy Feast muốn được hiểu không phải là một món ăn vặt, mà là một bữa ăn chính hoàn chỉnh—hiện đại, có nền tảng khoa học và đáng tin cậy.</p>
-<p><strong>Insight</strong></p>
-<p>Quan sát ngành hàng, phần lớn bao bì thức ăn cho mèo dựa vào sự hấp dẫn vị giác—hình ảnh thịt bóng bẩy, ánh sáng ấm áp, các tín hiệu cảm quan được thiết kế để kích hoạt quyết định mua theo bản năng. Nhưng nhóm khách hàng mà Yummy Feast muốn tiếp cận lại đưa ra quyết định theo một cách khác: dựa trên thông tin, không phải cảm tính. Họ đọc nhãn sản phẩm. Họ so sánh tỷ lệ protein. Với họ, một bao bì trông giống món ăn vặt vô tình làm suy yếu chính độ tin cậy mà sản phẩm đang cố gây dựng. Cơ hội nằm ở việc mượn ngôn ngữ thị giác của khoa học dinh dưỡng, áp dụng vào một ngành hàng vốn hiếm khi sử dụng nó.</p>
-<p><strong>Big Idea</strong></p>
-<p>Từ đó, ý tưởng lớn được hình thành: <em>"Mỗi thanh là một bữa ăn trọn vẹn."</em> Toàn bộ hệ thống bao bì được xây dựng để truyền tải cảm giác khoa học – gọn gàng – đủ chất ngay từ cái nhìn đầu tiên, giống như cách các sản phẩm dinh dưỡng cho người trình bày thông tin: rõ ràng, có số liệu, dễ tin cậy.</p>
+<p>Từ insight đó, ý tưởng lớn được định hình xoay quanh tinh thần <em>"Từ đồng ruộng đến tương lai nông nghiệp thông minh"</em> (<em>Grow smarter with us</em>). Toàn bộ hệ nhận diện được xây dựng như một hệ sinh thái kết nối liên thông—nơi mọi hạt giống tri thức và giải pháp kỹ thuật bắt rễ từ nhu cầu thực tế của nhà nông, vươn nhánh và lan tỏa thành mùa màng bền vững.</p>
 <p><strong>Concept & Hình ảnh hiện lên</strong></p>
-<p>Một mascot mèo cách điệu tối giản xuất hiện xuyên suốt các bao bì như một linh vật thân thiện, giúp "làm mềm" hình ảnh vốn thiên về thông số kỹ thuật, tạo sự gần gũi, dễ thương mà không trẻ con hóa sản phẩm.</p>
-<p>Màu sắc trở thành công cụ chức năng nhiều như một lựa chọn thẩm mỹ. Thay vì dùng hình ảnh nguyên liệu thực tế (thịt, cá) dễ gây rối mắt, dự án chọn hướng illustration phẳng, hình khối động vật nguồn gốc (cá, vịt, gà, cá hồi) kết hợp với một màu chủ đạo riêng biệt cho từng vị. Đây là cách giúp người mua nhận diện dòng sản phẩm trong tích tắc, đặc biệt hiệu quả khi bày dàn hàng trên kệ.</p>
-<p>Ở trung tâm mỗi bao bì là một khối thông tin được bố cục như nhãn dinh dưỡng: ba chỉ số (37% – 58% – 5000mg) được đặt trong khối bảng trắng nổi bật, mô phỏng ngôn ngữ của nhãn dinh dưỡng/thực phẩm chức năng—nhấn mạnh tính "khoa học, đáng tin cậy" hơn là một bao bì thức ăn thú cưng thông thường.</p>
-<p>Tinh thần thiết kế tổng thể có thể tóm gọn trong ba từ khóa: Clean – Modern – Trustworthy. Nền trắng chủ đạo, mảng màu block lớn, typography sans-serif chắc khỏe với chữ "Yummy Feast" bo tròn thân thiện, tạo cảm giác hiện đại, sạch sẽ, khác biệt hẳn với hình ảnh bao bì thức ăn thú cưng truyền thống vốn thường dùng ảnh chụp thực phẩm trực tiếp.</p>
+<p>Trái tim của hệ nhận diện là biểu tượng chữ "S" cách điệu đặt trong khung hình thoi vững chãi, được cấu thành từ các dải gấp góc cạnh đan xen—vừa gợi liên tưởng đến dáng lá non, luống cây trồng theo hàng lối, vừa mang cấu trúc chuẩn xác của mạch dẫn công nghệ. Sánh đôi cùng biểu tượng là wordmark "SERORI" sử dụng kiểu chữ sans-serif hình học hiện đại, nổi bật với nét chấm vát chéo phía trên chữ "I" như một chồi lá vươn lên.</p>
+<p>Hệ thống đồ họa mở rộng từ sơ đồ tư duy <em>root → seed → branches → spread → smart farming → solutions → rise → agriculture → technology</em>: những đường nét mảnh nối tiếp nhau với góc bo tròn mềm mại, rẽ nhánh như thân cây đang sinh trưởng song hành cùng cấu trúc mạng lưới dữ liệu. Bổ trợ cho hệ đường nét này là họa tiết gân lá hữu cơ (leaf venation), tạo chiều sâu vật liệu khi ứng dụng lên mảng kính văn phòng, thẻ treo thực địa và ấn phẩm truyền thông.</p>
+<p>Bảng màu chủ đạo xoay quanh hai sắc thái tương phản tinh tế: xanh rừng sâu (deep forest green) đại diện cho sức sống cây trồng, chuyên môn vững vàng và sự bền vững; kết hợp cùng tông kem lá nhạt (pale sage cream) mang lại cảm giác thoáng đãng, sạch sẽ và ánh sáng sớm mai. Trên nền hệ thống đó, các thông điệp trụ cột như <em>Smart Farming</em>, <em>Agri Solutions / Expert Support</em> và <em>Growth Driven</em> được tổ chức thành bố cục ba cột rõ ràng, xuất hiện nhất quán từ danh thiếp hai mặt đặt giữa luống bắp cải đọng sương, loạt poster chiến dịch mùa vụ, túi đựng, biển bảng ngoài trời, lối vào văn phòng kính cho đến đồng phục, găng tay, mũ lưỡi trai và thẻ đeo của đội ngũ kỹ sư tại vườn cây ăn trái.</p>
 <p><strong>Vai trò thương hiệu</strong></p>
-<p>Với hệ thống nhận diện này, Yummy Feast không chỉ đóng vai trò một sản phẩm trên kệ hàng, mà trở thành một điểm tựa niềm tin cho người nuôi mèo—nơi khoa học dinh dưỡng được trình bày minh bạch, dễ hiểu, và dễ lựa chọn. Thương hiệu định vị mình như một người bạn đồng hành đáng tin cậy trong hành trình chăm sóc sức khỏe cho mèo, biến mỗi bữa ăn từ một thói quen đơn thuần thành một quyết định được cân nhắc kỹ lưỡng, có cơ sở khoa học rõ ràng—đúng như tinh thần "bữa ăn chính hoàn chỉnh" mà Yummy Feast muốn đại diện.</p>`,
-    thumbnail: "08.webp",
+<p>Với hệ thống nhận diện này, SERORI không chỉ dừng lại ở hình ảnh một nhà cung cấp công nghệ nông nghiệp, mà đóng vai trò như một người đồng hành đáng tin cậy trên từng thửa ruộng và khu vườn. Thương hiệu trở thành cầu nối giữa nhà nông, tri thức nông học và công nghệ ứng dụng—biến khái niệm nông nghiệp thông minh từ một thuật ngữ kỹ thuật thành những giải pháp thiết thực, dễ hiểu và giàu sức sống trong đời sống canh tác hằng ngày.</p>`,
+    about_quote_en: "From field to future, smarter agriculture",
+    about_content_en: `<p><strong>The Brief</strong></p>
+<p>SERORI (a fictional brand concept created for design practice) set out to establish a complete visual identity for a smart agriculture brand—one that brings agricultural expertise and practical technology together to support farms and agribusinesses across the entire growing cycle. The brand's core goals are clear: improve crop yield and quality, use water and farm inputs more efficiently, reduce avoidable losses and operating costs, and equip growers with clearer information for day-to-day decisions. The design challenge was to build an identity system precise enough to communicate agri-tech credibility, yet grounded enough to belong naturally from modern offices to real orchard fields.</p>
+<p><strong>Insight</strong></p>
+<p>Across the agri-tech landscape, visual identities often split into two extremes: overly clinical technology aesthetics that feel distant from everyday farming realities, or overly rustic agricultural tropes that fail to convey crop science and scalability. Yet modern growers are looking for accessible, scalable solutions that work in real local conditions—tools that connect land, knowledge, and engineering seamlessly. The opportunity for SERORI was to craft a visual language where botanical growth and technical precision originate from the exact same root.</p>
+<p><strong>Big Idea</strong></p>
+<p>From this insight, the big idea took shape around the promise <em>"From field to future, smarter agriculture"</em> (<em>Grow smarter with us</em>). The entire identity behaves like a living, interconnected system—where practical solutions take root in real field conditions, branch outward, and support resilient, resource-efficient farming.</p>
+<p><strong>Concept & Visual Identity</strong></p>
+<p>At the center of the identity sits a geometric diamond monogram formed by interlocking angular ribbons shaping an "S"—evoking both folded leaves or cultivated crop rows and the structured geometry of circuit pathways. It is paired with the "SERORI" wordmark in a clean geometric sans-serif, anchored by a diagonally sliced accent above the "I" that recalls an upward-growing leaf tip.</p>
+<p>The graphic language expands from the brand's <em>root → seed → branches → spread → smart farming → solutions → rise → agriculture → technology</em> diagram: crisp linear stems with smooth rounded bends branch outward like growing shoots mapped onto a data network. Balancing these clean structural lines is an intricate organic leaf-vein texture, adding tactile depth across frosted office glass, field tags, and outdoor displays.</p>
+<p>The color palette pairs deep forest green—conveying healthy crops, agronomic authority, and sustainability—with pale sage cream for clarity, daylight openness, and contrast. Across every touchpoint, a disciplined three-pillar typographic grid (<em>Smart Farming</em>, <em>Agri Solutions / Expert Support</em>, <em>Growth Driven</em>) unifies two-sided business cards photographed on dewy cabbage leaves, campaign posters featuring local harvest scenes, branded carry bags, roadside billboards, modern glass office entrances, team t-shirts, work gloves, field caps, and orchard harvest wear.</p>
+<p><strong>Brand Role</strong></p>
+<p>Through this identity system, SERORI positions itself not merely as an equipment or software vendor, but as a practical, grounded partner in the field. By visually uniting growers, agronomic knowledge, and scalable technology, the brand makes smart farming feel approachable, resilient, and built to grow alongside the people who cultivate the land.</p>`,
+    thumbnail: "thumbnail.mp4",
     images: [
-      "01.webp",
-      "vid-1.gif",
-      "02.webp",
-      "03.webp",
-      "04.webp",
-      "05.webp",
-      "06.webp",
-      "07.webp",
-      "08.webp",
-      "09.webp",
-      "10.webp",
-      "11.webp",
-      "12-1.webp",
-      "12-2.webp",
+      "00.mp4",
+      "11.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png"
     ],
     category: 'branding',
   },

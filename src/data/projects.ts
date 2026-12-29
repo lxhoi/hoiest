@@ -53,6 +53,8 @@ export const projects: Project[] = [
 <p><strong>Brand Role</strong></p>
 <p>Through this identity system, TENSINA moves beyond being a tackle supplier to stand as a dependable technical companion on every voyage. The brand empowers anglers with a disciplined, modern, and performance-driven presence—equipping them with confidence built under tension.</p>`,
     thumbnail: "thumbnail.mp4",
+    thumbnailRatio: "16 / 9",
+    videoPlayer: true,
     images: [
       "00.mp4",
       "01.webp",
